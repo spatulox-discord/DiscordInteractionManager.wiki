@@ -98,7 +98,7 @@ Deploy, update and delete first print a table of the interactions you can act on
 
 ```
 ┌─────────┬────────┬─────────┬─────────────────────┬──────────────┬───────────────────────┬──────────┐
-│ (index) │ Nom    │ Type    │ Description         │ Permissions  │ ID                    │ GuildID  │
+│ (index) │ Name   │ Type    │ Description         │ Permissions  │ ID                    │ GuildID  │
 ├─────────┼────────┼─────────┼─────────────────────┼──────────────┼───────────────────────┼──────────┤
 │ 0       │ 'ping' │ 'Slash' │ 'Check the latency' │ ''           │ '1283746501928374650' │ 'Global' │
 │ 1       │ 'ban'  │ 'Slash' │ 'Ban a member'      │ 'BanMembers' │ '1283746501928374777' │ 'Global' │
@@ -145,7 +145,7 @@ When you open a Guild menu or use "Change guild", the CLI fetches every guild th
 Guilds Selection
 
 ┌─────────┬──────────────────────┬──────────────┐
-│ (index) │ Guild ID             │ Nom          │
+│ (index) │ Guild ID             │ Name         │
 ├─────────┼──────────────────────┼──────────────┤
 │ 0       │ '123456789012345678' │ 'My server'  │
 │ 1       │ '234567890123456789' │ 'Test server'│
