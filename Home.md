@@ -28,7 +28,7 @@ Not supported:
 6. [[Scopes and Permissions|Scopes-and-Permissions]]: global vs guild interactions, permissions
 7. [[Dev Mode|Dev-Mode]]: keep a dev bot and a prod bot apart
 8. [[Troubleshooting]]: error messages and what to do
-9. [[Contributing]]: build, test, code structure
+9. [[Contributing]]: work on the code of the CLI
 10. [[Changelog]]
 
 ## Quick start
