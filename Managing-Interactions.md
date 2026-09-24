@@ -374,7 +374,7 @@ With `_dev` folders in [[dev mode|Dev-Mode]]. Example of a saved global interact
 
 The Discord fields are the ones returned by Discord, the last two are added by the CLI. An interaction with permissions also gets their names in `default_member_permissions_string` (for example `["BanMembers"]`). It is left out when the interaction has no permission, or when the bitfield contains a permission that `discord-api-types` has no name for yet (see [[Scopes and Permissions|Scopes-and-Permissions#permissions-added-recently-by-discord]]). A saved guild interaction has `"command_scope": "guild"` and `"id": { "<guildId>": "<commandId>" }`.
 
-- The file name is the interaction name. Characters that are not allowed in file names (`/ \ : * ? " < > |`) are replaced by `_`.
+- The file name is the interaction name. Characters that are not allowed in file names (`/ \ : * ? " < > |`) are replaced by `_`, and a name that is a Windows device name gets `_` before it (`aux` is saved as `_aux.json`).
 - When two interactions have the same name (a user and a message context menu can), the second one gets its type as suffix: `Report_3.json`.
 - An existing file with the same name is overwritten.
 - The CLI never reads the `generated_*` folders. To manage these interactions with the CLI (for example interactions created by another tool), move the files into `commands/` or `context_menu/`: they already contain the Discord ID, so update and delete work on them right away.
@@ -392,7 +392,8 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 <details>
 <summary>2.3.1 and older</summary>
 
-Interactions without permission were saved with `"default_member_permissions_string": []`, which made an edited `default_member_permissions` ineffective (see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]]).
+- Interactions without permission were saved with `"default_member_permissions_string": []`, which made an edited `default_member_permissions` ineffective (see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]]).
+- An interaction named like a Windows device (`aux`, `con`...) could not be saved on Windows.
 </details>
 
 Next: [[Scopes and Permissions|Scopes-and-Permissions]]
