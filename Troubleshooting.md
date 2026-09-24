@@ -28,6 +28,9 @@ The file is valid JSON but not a valid interaction, the message says which field
 **`Invalid interaction file <path>: Unknown permission in 'default_member_permissions_string': "<name>"`**
 A name in `default_member_permissions_string` is not a Discord permission. Fix the spelling (names are case sensitive), the file is skipped until then. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]].
 
+**`<path>: a ... does not belong in the commands folder`** (or `context_menu folder`)
+A context menu is in `commands/`, or a slash command in `context_menu/`. Move the file to the folder of its type, it is skipped until then.
+
 **`Unknow permission in default_member_permissions: <name>`**
 You are running 2.2.0 or older: the name is ignored, and if no name is known the interaction is restricted to administrators. Fix the spelling.
 

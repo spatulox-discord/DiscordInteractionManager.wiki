@@ -130,11 +130,14 @@ Every file is checked when it is read. An invalid file is skipped and reported w
 
 A file that is not valid JSON is reported with `Failed to read JSON file <path>: ...`.
 
+The type must also match the folder: slash commands (`1`) in `commands/`, context menus (`2`, `3`) in `context_menu/`. A file in the wrong folder is skipped and reported with `<path>: a Message Context Menu does not belong in the commands folder` (or `a Slash ... in the context_menu folder`). Move it to the right folder.
+
 The CLI does not check everything Discord checks (option rules, lengths...). Discord reports those errors when you deploy or update.
 
 <details>
 <summary>2.2.0 and older</summary>
 
+- 2.2.0 and older: the type was not compared to the folder. A context menu in `commands/` was deployed by the Command Manager, which then never listed it from Discord nor cleaned its ID once deleted from the ContextMenu Manager.
 - 2.2.0 and older: unknown permission names were only ignored with a warning (see [[Scopes and Permissions|Scopes-and-Permissions#permissions]]).
 - 2.2.0 and older: `default_member_permissions` was not checked. A value such as `"abc"` emptied the **whole** listing (every file disappeared), instead of only skipping that file.
 - 2.0.7 and older: the guild IDs and the interaction IDs were not checked, a mistyped ID only failed on Discord.
