@@ -13,6 +13,8 @@ cp .env.example .env   # then set DISCORD_BOT_TOKEN
 
 Use a test bot: the CLI really creates, updates and deletes interactions.
 
+The CLI runs on Node 18.17+, but the tests need **Node 21 or newer** (`npm test` passes a glob to `node --test`, expanded by Node since 21). `devEngines` in `package.json` makes npm warn you on an older Node.
+
 ## Scripts
 
 | Script | What it does |
@@ -20,7 +22,7 @@ Use a test bot: the CLI really creates, updates and deletes interactions.
 | `npm run build` | Bundles `src/cli/MainCLI.ts` into `dist/MainCLI.js` with tsup (CommonJS, minified). Dependencies stay external. |
 | `npm run cli` | Runs the built CLI. |
 | `npm run dev` | Build, then run. |
-| `npm test` | Runs every `src/**/*.test.ts` with `node:test` and `tsx`. |
+| `npm test` | Runs every `src/**/*.test.ts` with `node:test` and `tsx`. Needs Node 21+. |
 | `npm run type-check` | `tsc --noEmit`. |
 | `npm run pub:patch` / `pub:minor` / `pub:major` | Bumps the version and publishes on npm. |
 
