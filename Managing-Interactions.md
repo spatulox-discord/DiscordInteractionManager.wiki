@@ -157,7 +157,7 @@ Same as [Update](#update), for guild files only: each selected interaction is up
 
 ### Delete from all guilds
 
-The list comes from Discord, so interactions without a local file can be deleted too. Each selected interaction is deleted from every guild where it is deployed (`<name> deleted in guild <id>`). A guild where the deletion fails keeps its ID in the local file; the others are set back to `null` (see [Delete](#delete)).
+The list comes from Discord, so interactions without a local file can be deleted too. After the [confirmation](#delete), each selected interaction is deleted from every guild where it is deployed (`<name> deleted in guild <id>`). A guild where the deletion fails keeps its ID in the local file; the others are set back to `null` (see [Delete](#delete)).
 
 ## Interaction details
 
@@ -260,14 +260,21 @@ The interaction is found by its **ID**, so you can rename it by changing `name` 
 ## Delete
 
 1. The interactions on Discord are listed: global ones (Global menu), the ones of the chosen guild (Guild menu), or the guild interactions of every guild (All guilds menu).
-2. Select the interactions. Each one is deleted: `<name> deleted globally`, `<name> deleted in guild <guild name>`, or, from the All guilds menu, in every guild where it is deployed.
-3. Then every local file of the manager folder is checked for the deleted IDs:
+2. Select the interactions, then confirm: `Delete ping, ban globally? (y/n)` (`from guild "<name>"` in the Guild menu, `from every guild they are deployed in` in the All guilds menu). `n` prints `Cancelled` and nothing is deleted.
+3. Each one is deleted: `<name> deleted globally`, `<name> deleted in guild <guild name>`, or, from the All guilds menu, in every guild where it is deployed.
+4. Then every local file of the manager folder is checked for the deleted IDs:
    - global file: `id` is removed,
    - guild file: the guild is set back to `null`.
 
 Only successful deletions are cleaned from the files: a guild where the deletion failed keeps its ID. The list comes from Discord, so you can also delete interactions that have no local file.
 
 After deleting a guild interaction, its guild stays in the file with `null`: the next Deploy in that guild creates it again. Remove the guild key from `id` if you do not want it there anymore.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+The selected interactions were deleted right away, without confirmation, even with `all`.
+</details>
 
 > **Warning:** an interaction deployed again after a delete gets a new ID. The permission overrides that server admins set on the old one (Server Settings > Integrations) do not carry over. To change an interaction, use Update instead. See [[Scopes and Permissions|Scopes-and-Permissions#server-permission-overrides]].
 
