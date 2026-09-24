@@ -101,6 +101,7 @@ The CLI fills `id` when an interaction is deployed and cleans it when it is dele
 |---|---|---|
 | `global` | absent | Not deployed. |
 | `global` | `"1283..."` | Deployed, this is the Discord ID. |
+| `guild` | `{}` | No guild yet. Add one with "Add a guild ... to this guild" in the Guild menu. |
 | `guild` | `{ "<guildId>": null }` | Must be deployed in this guild, not done yet. |
 | `guild` | `{ "<guildId>": "1283..." }` | Deployed in this guild, with this Discord ID. |
 

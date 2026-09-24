@@ -54,10 +54,11 @@ src/
     │   └── InteractionValidator.ts     local file validation
     ├── InteractionCLI/             "Manage Interactions" menus
     │   ├── InteractionCLI.ts           Command / ContextMenu manager choice
-    │   ├── InteractionManagerCLI.ts    Global / Guild scope choice
-    │   ├── ScopeInteractionCLI.ts      deploy / update / delete / save shared by both scopes
+    │   ├── InteractionManagerCLI.ts    Global / Guild / All guilds scope choice
+    │   ├── ScopeInteractionCLI.ts      deploy / update / delete / save / details shared by the scope menus
     │   ├── GlobalInteractionCLI.ts     Global menu
-    │   └── GuildInteractionCLI.ts      Guild menu, bound to one guild
+    │   ├── GuildInteractionCLI.ts      Guild menu, bound to one guild
+    │   └── AllGuildsInteractionCLI.ts  All guilds menu, guild interactions in every guild
     └── GenerationCLI/              "Generate Files" menus and generators
 ```
 

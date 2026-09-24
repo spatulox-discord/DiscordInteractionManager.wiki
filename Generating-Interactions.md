@@ -186,13 +186,23 @@ Channel types, separated by commas, or empty (or `all`) for every type. The valu
 
 `Guild Specific ? (y/n)`:
 - **n**: the interaction is global (`"command_scope": "global"`, no `id`).
-- **y**: `Guild IDs (separated by comma, or 'none' to cancel)`. Each ID must be 17 to 20 digits. The file gets `"command_scope": "guild"` and `"id": { "<guildId>": null, ... }`, meaning "to deploy in these guilds". Empty or `none` keeps the interaction global.
+- **y**: the interaction is a guild interaction (`"command_scope": "guild"`). The guilds of the bot are listed (same table as in [[CLI Navigation|CLI-Navigation#selecting-a-guild]]), then:
+
+  ```
+  Guild numbers (separated by a comma), or leave empty to choose them later:
+  ```
+
+  - `0,2`: the file gets `"id": { "<guildId>": null, ... }` for these guilds, meaning "to deploy there". Deploy it from the Guild menu of each guild.
+  - empty: the file gets `"id": {}`, a guild interaction with no guild yet. The CLI prints `Add it to a guild later with "Add a guild ... to this guild" in the Guild menu`. The same happens when the bot is in no guild.
+
+To get a global interaction, answer **n**: the guild step cannot turn the interaction back into a global one.
 
 See [[Scopes and Permissions|Scopes-and-Permissions]].
 
 <details>
 <summary>2.0.7 and older</summary>
 
+- The guild IDs had to be typed (`Guild IDs (separated by comma, or 'none' to cancel)`). Empty or `none` turned the interaction back into a global one.
 - Guild IDs of 17, 18 or 20 digits were rejected, so 18 digit guild IDs were silently dropped.
 - Global interactions were generated with an empty `id`.
 </details>

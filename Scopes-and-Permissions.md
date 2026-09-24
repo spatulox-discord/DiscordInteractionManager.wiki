@@ -35,7 +35,7 @@ Only the new guild is deployed, the existing guilds are not touched.
 
 An update cannot move an interaction from global to guild or the opposite: global and guild interactions are different objects on Discord, with different IDs. To change the scope:
 
-1. Delete the interaction on Discord: `Delete` in the Global menu, or `Delete from this guild` in the Guild menu of **every** guild where it is deployed. Its IDs are removed from the file.
+1. Delete the interaction on Discord: `Delete` in the Global menu, or `Delete from all guilds` in the All guilds menu for a guild interaction. Its IDs are removed from the file.
 2. Edit the file:
    - to global: `"command_scope": "global"` and remove `id`,
    - to guild: `"command_scope": "guild"` and `"id": { "<guildId>": null }`.

@@ -39,13 +39,19 @@ Nothing to act on: for Deploy, every file of the scope is already deployed (or n
 **`No available Guild`**
 The bot is in no guild. Invite it first.
 
+**`No guild found. Add it to a guild later ...`** (generators)
+The bot is in no guild: the file is saved as a guild interaction with no guild (`"id": {}`). Invite the bot, then use "Add a guild ... to this guild" in the Guild menu.
+
 ## Deploy, update, delete
 
 **`⚠️ Guild <id>: ...` or `⚠️  Global: ...`**
 Discord refused the creation. The message comes from Discord (invalid option, name already used, missing access to the guild...). For guild interactions, the failing guild stays `null` and can be deployed again.
 
-**`<name>: No Discord ID, cannot update ...` / `cannot delete ...`**
+**`<name>: No Discord ID, cannot update ...` / `<name>: No Discord ID, cannot delete ...`**
 The interaction has no `id`: deploy it first.
+
+**`<name>: No Discord ID for guild <id>, cannot delete ...`**
+The interaction is not deployed in the chosen guild, nothing to delete there.
 
 **`<name>: No command ID for guild <id>`**
 The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first ("Deploy local to this guild", or "Add a guild ... to this guild" if the file does not target the guild).

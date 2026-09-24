@@ -7,23 +7,24 @@
 Each manager only sees its own interaction types, on Discord and in the files. It first asks for a **scope**:
 
 ```
-1. Global commands     global interactions only
-2. Guild commands      asks for a guild once, then every action only applies to that guild
-3. Back
+1. Global commands            global interactions only
+2. Guild commands             asks for a guild once, then every action only applies to that guild
+3. commands in all guilds     guild interactions in every guild at once
+4. Back
 ```
 
-| Action | Global | Guild |
-|---|---|---|
-| List deployed | yes | yes (interactions specific to the guild) |
-| List all available (global + guild) | | yes |
-| List local files | yes (global files) | yes (files targeting the guild) |
-| Deploy local | yes | yes (only to the chosen guild) |
-| Add a guild interaction to the guild | | yes (guild files that do not target the guild yet) |
-| Update | yes | yes (only in the chosen guild) |
-| Delete | yes | yes (only from the chosen guild) |
-| Save deployed interactions into files | yes, `generated_<folder>/` | yes, `generated_<folder>/<guildId>/` |
-| Count interactions per guild | | yes |
-| Change guild | | yes |
+| Action | Global | Guild | All guilds |
+|---|---|---|---|
+| List deployed | yes | yes (interactions specific to the guild) | yes (each guild interaction with its number of guilds and local file) |
+| List all available (global + guild) | | yes | |
+| List local files | yes (global files) | yes (files targeting the guild) | |
+| Deploy local | yes | yes (only to the chosen guild) | |
+| Add a guild interaction to the guild | | yes (guild files that do not target the guild yet) | |
+| Update | yes | yes (only in the chosen guild) | yes (in every guild it is deployed in) |
+| Delete | yes | yes (only from the chosen guild) | yes (from every guild, even without local file) |
+| Save deployed interactions into files | yes, `generated_<folder>/` | yes, `generated_<folder>/<guildId>/` | |
+| Count interactions per guild | | | yes |
+| Change guild | | yes | |
 
 After every List action, you can type numbers of the table to see the [details of these interactions](#interaction-details).
 
@@ -75,7 +76,6 @@ Choosing `Guild` asks for a guild (see [[CLI Navigation|CLI-Navigation#selecting
 | Update in this guild | Shows the guild interactions on Discord, then the guild files with an ID for this guild, and updates the selected ones **in this guild only**. |
 | Delete from this guild | Lists the guild interactions of this guild on Discord and deletes the selected ones. |
 | Save this guild's ... into local files | See [Save](#save-deployed-interactions-into-local-files). |
-| Count ... per guild | One line per guild the bot is in: number of global interactions, of guild interactions, and total. |
 | Change guild | Asks for another guild and stays in the Guild menu. |
 
 <details>
@@ -95,7 +95,9 @@ A guild file can target several guilds:
 }
 ```
 
-Deploy it from the Guild menu of **each** guild. Only the chosen guild gets an ID, the other guilds stay `null` (pending) in the file until you deploy them from their own Guild menu. The same goes for update: an update in one guild does not change the other guilds, and their IDs are kept in the file.
+Deploy it from the Guild menu of **each** guild. Only the chosen guild gets an ID, the other guilds stay `null` (pending) in the file until you deploy them from their own Guild menu. The same goes for update in the Guild menu: an update in one guild does not change the other guilds, and their IDs are kept in the file. To update or delete it in all its guilds at once, use the [All guilds menu](#all-guilds-menu).
+
+A guild file can also have no guild yet (`"id": {}`, see [[Generating Interactions|Generating-Interactions#guild-specific-step]]). It is never deployed until you use "Add a guild ... to this guild" in the Guild menu of a guild.
 
 ### Adding a guild interaction to another guild
 
@@ -119,6 +121,43 @@ The other guilds of the file are not touched. If Discord refuses the creation (`
 
 The guild had to be added by hand in the file (`"<guildId>": null`), then deployed.
 </details>
+
+## All guilds menu
+
+Guild interactions (`"command_scope": "guild"`) in every guild the bot is in, at once. Global interactions never appear here. Menu title: `CommandManager - All guilds`.
+
+| Menu | What it does |
+|---|---|
+| List guild ... deployed per guild | Fetches the guild interactions of every guild from Discord, then [details](#interaction-details) on demand. |
+| Count ... per guild | One line per guild the bot is in: number of global interactions, of guild interactions, and total. |
+| Update in all their guilds | Lists the local guild files deployed in at least one guild, and updates the selected ones in **every** guild where they are deployed. |
+| Delete from all guilds | Lists the guild interactions from Discord (as in "List"), and deletes the selected ones from **every** guild. |
+
+### List per guild
+
+```
+📡 Getting the guild commands of 3 guild(s)...
+
+2 guild commands(s) found
+
+┌─────────┬──────────┬─────────┬────────┬──────────────┐
+│ (index) │ Name     │ Type    │ Guilds │ Local file   │
+├─────────┼──────────┼─────────┼────────┼──────────────┤
+│ 0       │ 'wiki'   │ 'Slash' │ 3      │ 'wiki.json'  │
+│ 1       │ 'report' │ 'Slash' │ 1      │ '(none)'     │
+└─────────┴──────────┴─────────┴────────┴──────────────┘
+```
+
+- The interactions of all guilds are grouped by **type and name**: an interaction deployed in 3 guilds is one line, with `Guilds` = 3. Its details show the ID in each guild.
+- `Local file` is the guild file with the same type and name, or `(none)` if the interaction only exists on Discord.
+
+### Update in all their guilds
+
+Same as [Update](#update), for guild files only: each selected interaction is updated in every guild where it has an ID, in parallel. A failing guild is reported (`<name>: Guild <id>: <message>`) and does not stop the others. Then the file is rewritten with all its IDs.
+
+### Delete from all guilds
+
+The list comes from Discord, so interactions without a local file can be deleted too. Each selected interaction is deleted from every guild where it is deployed (`<name> deleted in guild <id>`). A guild where the deletion fails keeps its ID in the local file; the others are set back to `null` (see [Delete](#delete)).
 
 ## Interaction details
 
@@ -220,13 +259,13 @@ The interaction is found by its **ID**, so you can rename it by changing `name` 
 
 ## Delete
 
-1. The interactions on Discord are listed (global ones, or the ones of the chosen guild).
-2. Select the interactions. Each one is deleted: `<name> deleted globally` or `<name> deleted in guild <guild name>`.
+1. The interactions on Discord are listed: global ones (Global menu), the ones of the chosen guild (Guild menu), or the guild interactions of every guild (All guilds menu).
+2. Select the interactions. Each one is deleted: `<name> deleted globally`, `<name> deleted in guild <guild name>`, or, from the All guilds menu, in every guild where it is deployed.
 3. Then every local file of the manager folder is checked for the deleted IDs:
    - global file: `id` is removed,
    - guild file: the guild is set back to `null`.
 
-Only successful deletions are cleaned from the files. The list comes from Discord, so you can also delete interactions that have no local file.
+Only successful deletions are cleaned from the files: a guild where the deletion failed keeps its ID. The list comes from Discord, so you can also delete interactions that have no local file.
 
 After deleting a guild interaction, its guild stays in the file with `null`: the next Deploy in that guild creates it again. Remove the guild key from `id` if you do not want it there anymore.
 

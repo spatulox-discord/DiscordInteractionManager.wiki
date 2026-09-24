@@ -52,10 +52,15 @@ Main menu
 │   │   │   ├── 6. Update in this guild
 │   │   │   ├── 7. Delete from this guild
 │   │   │   ├── 8. Save this guild's commands into local files
-│   │   │   ├── 9. Count commands per guild
-│   │   │   ├── 10. Change guild
-│   │   │   └── 11. Back
-│   │   └── 3. Back
+│   │   │   ├── 9. Change guild
+│   │   │   └── 10. Back
+│   │   ├── 3. commands in all guilds
+│   │   │   ├── 1. List guild commands deployed per guild
+│   │   │   ├── 2. Count commands per guild
+│   │   │   ├── 3. Update in all their guilds
+│   │   │   ├── 4. Delete from all guilds
+│   │   │   └── 5. Back
+│   │   └── 4. Back
 │   ├── 2. ContextMenu Manager                same menus, for context menus
 │   └── 3. Back
 ├── 2. Generate Files
@@ -124,7 +129,7 @@ Out of range numbers were silently dropped, and partially numeric input such as 
 
 ## Seeing the details of an interaction
 
-After every List action, `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted, an invalid number asks again, and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
+After every List action (Global, Guild and All guilds menus), `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted, an invalid number asks again, and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
 
 ## Selecting a guild
 
@@ -147,6 +152,8 @@ Enter guild index (0-1):
 ```
 
 Type the index (a whole number, starting at `0`). If the bot is in no guild, `No available Guild` is printed and you stay in the current menu.
+
+The [[generators|Generating-Interactions#guild-specific-step]] show the same table but accept **several** numbers (`0,2`), or nothing to choose the guilds later.
 
 Guilds are fetched 200 at a time until all of them are loaded, so bots in many guilds see every guild.
 
