@@ -66,6 +66,12 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 | absent | absent or `null` | `null` (everyone) |
 
 - The names list wins over the bitfield. When the list is used, the file's `default_member_permissions` is updated to the value sent.
+- An empty list opens the interaction to everyone, even if the file has a bitfield. Deploy and update warn about it before sending:
+  ```
+  [WARN] ban: "default_member_permissions_string" is empty, so everyone can use it and "default_member_permissions" (4) is cleared. Remove the empty list to use this bitfield
+  ```
+  To use the bitfield, remove `default_member_permissions_string` from the file.
+- "Save ... into local files" only writes `default_member_permissions_string` when the interaction has permissions, so the bitfield of a saved interaction usable by everyone can be edited directly.
 - An unknown name makes the file invalid: it is reported with `Unknown permission in 'default_member_permissions_string': "<name>"` and skipped until you fix the spelling (names are case sensitive).
 - The listings show the resolved permissions, or `Administrators only` for `0`.
 
@@ -73,6 +79,12 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 <summary>2.2.0 and older</summary>
 
 An unknown name printed `Unknow permission in default_member_permissions: <name>` and was ignored. **If no name was known, the bitfield was `0`, which means administrators only**: a typo could hide the interaction from everybody but the administrators.
+</details>
+
+<details>
+<summary>2.3.1 and older</summary>
+
+Interactions saved from Discord without permission got `"default_member_permissions_string": []`. Setting `default_member_permissions` in such a file had no effect: the empty list won, the interaction was deployed for **everyone**, and the bitfield was cleared from the file, without any warning.
 </details>
 
 ### Permissions added recently by Discord

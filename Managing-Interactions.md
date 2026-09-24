@@ -349,13 +349,12 @@ With `_dev` folders in [[dev mode|Dev-Mode]]. Example of a saved global interact
   "integration_types": [0],
   "contexts": [0, 1, 2],
   "nsfw": false,
-  "default_member_permissions_string": [],
   "command_scope": "global",
   "id": "1283746501928374650"
 }
 ```
 
-The Discord fields are the ones returned by Discord, the last three are added by the CLI. `default_member_permissions_string` is left out when the bitfield contains a permission that `discord-api-types` has no name for yet (see [[Scopes and Permissions|Scopes-and-Permissions#permissions-added-recently-by-discord]]). A saved guild interaction has `"command_scope": "guild"` and `"id": { "<guildId>": "<commandId>" }`.
+The Discord fields are the ones returned by Discord, the last two are added by the CLI. An interaction with permissions also gets their names in `default_member_permissions_string` (for example `["BanMembers"]`). It is left out when the interaction has no permission, or when the bitfield contains a permission that `discord-api-types` has no name for yet (see [[Scopes and Permissions|Scopes-and-Permissions#permissions-added-recently-by-discord]]). A saved guild interaction has `"command_scope": "guild"` and `"id": { "<guildId>": "<commandId>" }`.
 
 - The file name is the interaction name. Characters that are not allowed in file names (`/ \ : * ? " < > |`) are replaced by `_`.
 - When two interactions have the same name (a user and a message context menu can), the second one gets its type as suffix: `Report_3.json`.
@@ -370,6 +369,12 @@ The Discord fields are the ones returned by Discord, the last three are added by
 - The options, the `nsfw` flag and the localizations of slash commands were not saved.
 - Count per guild printed one header per guild.
 - 1.0.21 added this action. 1.1.0 added the global + guild listing and the separate "Count" action.
+</details>
+
+<details>
+<summary>2.3.1 and older</summary>
+
+Interactions without permission were saved with `"default_member_permissions_string": []`, which made an edited `default_member_permissions` ineffective (see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]]).
 </details>
 
 Next: [[Scopes and Permissions|Scopes-and-Permissions]]
