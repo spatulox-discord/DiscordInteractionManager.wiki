@@ -147,12 +147,13 @@ The CLI does not check everything Discord checks (option rules, lengths...). Dis
 
 ## Ignored files
 
-Files whose name **starts with** `example` (`example.json`, `Example_ban.json`...) are ignored by the listings, deploy and update. Use this to keep templates next to your real interactions.
+Files whose name **starts with** `example` (`example.json`, `Example_ban.json`...) are never read: not by the listings, deploy and update, nor when the IDs are cleaned after a deletion. Use this to keep templates next to your real interactions, they do not even need to be valid.
 
 <details>
-<summary>2.0.7 and older</summary>
+<summary>2.2.0 and older</summary>
 
-1.0.16 to 2.0.7: any file whose name **contains** `example` was ignored (`my_example_cmd.json` too).
+- 2.1.0 to 2.2.0: cleaning the IDs after a deletion read the example files too, and reported the invalid ones.
+- 1.0.16 to 2.0.7: any file whose name **contains** `example` was ignored (`my_example_cmd.json` too).
 </details>
 
 ## Old file formats
