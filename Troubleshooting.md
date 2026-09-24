@@ -59,6 +59,12 @@ The interaction has no `id`: deploy it first.
 **`<name>: No Discord ID for guild <id>, cannot delete ...`**
 The interaction is not deployed in the chosen guild, nothing to delete there.
 
+**`<name>: already deleted on Discord, its ID is removed from the local file`**
+The interaction was deleted without the CLI (Developer Portal, another tool, your bot). Nothing to do: the file is back to "not deployed" and can be deployed again. See [[Managing Interactions|Managing-Interactions#interactions-already-deleted-on-discord]].
+
+**A file stays deployed but the interaction is not on Discord anymore**
+Run Update on it: Discord answers that it no longer exists, and its ID is removed. With 2.3.1 and older, remove the ID from the file by hand.
+
 **`<name>: No command ID for guild <id>`**
 The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first ("Deploy local to this guild", or "Add a guild ... to this guild" if the file does not target the guild).
 

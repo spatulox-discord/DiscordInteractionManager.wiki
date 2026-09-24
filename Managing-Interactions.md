@@ -36,7 +36,7 @@ What each action touches:
 | Deploy local | local files not deployed yet | creates the interactions | writes the new IDs |
 | Add to this guild | guild files not deployed in the guild | creates the interactions in the guild | adds the guild and its ID |
 | Update | local files already deployed | edits the interactions | rewrites the files with the result |
-| Delete | Discord | deletes the interactions | removes the deleted IDs |
+| Delete | Discord | deletes the interactions | removes the deleted IDs, and the IDs of interactions [already deleted](#interactions-already-deleted-on-discord) |
 | Save | Discord | nothing | writes files in `generated_*` |
 
 <details>
@@ -270,6 +270,8 @@ After a successful update, the file is rewritten with what was sent. Its IDs are
 
 The interaction is found by its **ID**, so you can rename it by changing `name` and updating. You cannot change its type or its scope with an update, see [[Scopes and Permissions|Scopes-and-Permissions#changing-the-scope]].
 
+If the interaction was [already deleted on Discord](#interactions-already-deleted-on-discord), its ID is removed from the file instead.
+
 <details>
 <summary>2.0.7 and older</summary>
 
@@ -293,6 +295,24 @@ The interaction is found by its **ID**, so you can rename it by changing `name` 
 Only successful deletions are cleaned from the files: a guild where the deletion failed keeps its ID. The list comes from Discord, so you can also delete interactions that have no local file.
 
 After deleting a guild interaction, its guild stays in the file with `null`: the next Deploy in that guild creates it again. Remove the guild key from `id` if you do not want it there anymore.
+
+### Interactions already deleted on Discord
+
+An interaction can be deleted without the CLI: from the Developer Portal, by another tool, or by your bot. Its local file still has its ID, so Deploy skips it. When Discord answers that the interaction (or its guild) no longer exists, to a Delete or an Update, the CLI removes its ID from the file, like after a normal deletion:
+
+```
+[WARN] ping (guild 123456789012345678): already deleted on Discord, its ID is removed from the local file
+```
+
+The file can then be deployed again. Delete lists the interactions from Discord, where this one no longer is: use Update to clean such a file.
+
+This only happens when Discord answers "not found". If the bot left a guild, Discord refuses the access instead (`Missing Access`): the ID of that guild stays in the file, remove it by hand.
+
+<details>
+<summary>2.3.1 and older</summary>
+
+The ID stayed in the file: Deploy skipped the file, Update failed every time and Delete did not list the interaction. The ID had to be removed by hand.
+</details>
 
 <details>
 <summary>2.2.0 and older</summary>
