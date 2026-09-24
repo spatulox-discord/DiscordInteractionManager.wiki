@@ -130,6 +130,14 @@ Guild interactions (`"command_scope": "guild"`) in every guild the bot is in, at
 |---|---|
 | List guild ... deployed per guild | Fetches the guild interactions of every guild from Discord, then [details](#interaction-details) on demand. |
 | Count ... per guild | One line per guild the bot is in: number of global interactions, of guild interactions, and total. |
+
+Listing and counting per guild send one request per guild, queued by Discord's rate limits: for a bot in hundreds of guilds it takes a while. In a terminal, the number of guilds already fetched is shown (`📡 12/340 guild(s) fetched`) and updated on the same line.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+Nothing was printed while the guilds were fetched, and "Count" printed `Getting all guilds...` once they were already fetched.
+</details>
 | Update in all their guilds | Lists the local guild files deployed in at least one guild, and updates the selected ones in **every** guild where they are deployed. |
 | Delete from all guilds | Lists the guild interactions from Discord (as in "List"), and deletes the selected ones from **every** guild. |
 
@@ -137,6 +145,8 @@ Guild interactions (`"command_scope": "guild"`) in every guild the bot is in, at
 
 ```
 📡 Getting the guild commands of 3 guild(s)...
+
+📡 3/3 guild(s) fetched
 
 2 guild commands(s) found
 
