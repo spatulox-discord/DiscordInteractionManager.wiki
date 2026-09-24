@@ -99,7 +99,7 @@ handlers/
     └── <guildId>/
 ```
 
-- With `DISCORD_BOT_DEV=true`, every folder gets a `_dev` suffix: `commands_dev/`, `context_menu_dev/`, `generated_commands_dev/`, `generated_context_menu_dev/`.
+- With `DISCORD_BOT_DEV=true`, every folder gets a `_dev` suffix, see [[Dev Mode|Dev-Mode]].
 - Folders are created when a file is first written in them.
 - Files whose name starts with `example` (any case) are never read, see [[Interaction Files|Interaction-Files#ignored-files]].
 - The `generated_*` folders are only written by the "Save ... into local files" actions. The CLI never reads them. See [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]].

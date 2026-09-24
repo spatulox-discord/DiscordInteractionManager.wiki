@@ -66,12 +66,11 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 | absent | absent or `null` | `null` (everyone) |
 
 - The names list wins over the bitfield. When the list is used, the file's `default_member_permissions` is updated to the value sent.
-- An empty list opens the interaction to everyone, even if the file has a bitfield. Deploy and update warn about it before sending:
+- An empty list opens the interaction to everyone, even if the file has a bitfield (except `"0"`, see [Administrators only](#administrators-only)). Deploy and update warn about it before sending:
   ```
   [WARN] ban: "default_member_permissions_string" is empty, so everyone can use it and "default_member_permissions" (4) is cleared. Remove the empty list to use this bitfield
   ```
   To use the bitfield, remove `default_member_permissions_string` from the file.
-- "Save ... into local files" only writes `default_member_permissions_string` when the interaction has permissions, so the bitfield of a saved interaction usable by everyone can be edited directly.
 - An unknown name makes the file invalid: it is reported with `Unknown permission in 'default_member_permissions_string': "<name>"` and skipped until you fix the spelling (names are case sensitive).
 - The listings show the resolved permissions, or `Administrators only` for `0`.
 
@@ -84,7 +83,7 @@ An unknown name printed `Unknow permission in default_member_permissions: <name>
 <details>
 <summary>2.3.1 and older</summary>
 
-Interactions saved from Discord without permission got `"default_member_permissions_string": []`. Setting `default_member_permissions` in such a file had no effect: the empty list won, the interaction was deployed for **everyone**, and the bitfield was cleared from the file, without any warning.
+Interactions saved from Discord without permission got `"default_member_permissions_string": []`. Setting `default_member_permissions` in such a file had no effect: the empty list won, the interaction was deployed for **everyone**, and the bitfield was cleared from the file, without any warning. Remove the empty list from the files saved with these versions.
 </details>
 
 ### Permissions added recently by Discord

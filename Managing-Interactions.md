@@ -320,7 +320,7 @@ The ID stayed in the file: Deploy skipped the file, Update failed every time and
 The selected interactions were deleted right away, without confirmation, even with `all`.
 </details>
 
-> **Warning:** an interaction deployed again after a delete gets a new ID. The permission overrides that server admins set on the old one (Server Settings > Integrations) do not carry over. To change an interaction, use Update instead. See [[Scopes and Permissions|Scopes-and-Permissions#server-permission-overrides]].
+> **Warning:** an interaction deployed again after a delete gets a new ID and loses the [[permission overrides of the servers|Scopes-and-Permissions#server-permission-overrides]]. To change an interaction, use Update instead.
 
 <details>
 <summary>2.0.7 and older</summary>
@@ -370,7 +370,7 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 <details>
 <summary>2.3.1 and older</summary>
 
-- Interactions without permission were saved with `"default_member_permissions_string": []`, which made an edited `default_member_permissions` ineffective (see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]]).
+- Interactions without permission were saved with an empty `default_member_permissions_string`, see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]].
 - An interaction named like a Windows device (`aux`, `con`...) could not be saved on Windows.
 </details>
 

@@ -4,7 +4,7 @@ Each interaction is one JSON file:
 - slash commands in `<folder>/commands/`
 - context menus in `<folder>/context_menu/`
 
-`<folder>` is `./handlers` by default (see [[Installation and Configuration|Installation-and-Configuration]]). The file name does not matter, except that files whose name **starts with** `example` (any case) are ignored.
+`<folder>` is `./handlers` by default (see [[Installation and Configuration|Installation-and-Configuration]]). The file name does not matter, except that [files whose name starts with `example`](#ignored-files) are ignored.
 
 You can write these files by hand, create them with the [[generators|Generating-Interactions]], or start from the files saved with "Save deployed ... into local files" (see [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]]).
 

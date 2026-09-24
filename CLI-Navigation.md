@@ -147,7 +147,7 @@ An invalid selection printed `Invalid number` and cancelled the action, and an e
 
 ## Seeing the details of an interaction
 
-After every List action (Global, Guild and All guilds menus), `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
+After every List action, you can type numbers of the table to see everything about these interactions, see [[Managing Interactions|Managing-Interactions#interaction-details]].
 
 ## Selecting a guild
 

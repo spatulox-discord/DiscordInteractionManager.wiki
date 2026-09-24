@@ -4,13 +4,7 @@
 
 Your interactions live as JSON files in your project. The CLI keeps them in sync with Discord and writes the Discord IDs back into the files, so you always know what is deployed, where, and with which permissions.
 
-> This wiki documents version **2.3.2**. When a behavior changed, the previous behavior is described in a collapsible block like the one below.
-
-<details>
-<summary>Example: 2.0.7 and older</summary>
-
-- `DISCORD_BOT_CLIENTID` was required in addition to `DISCORD_BOT_TOKEN`.
-</details>
+> This wiki documents version **2.3.2**. When a behavior changed, the previous behavior is described in a collapsible block named after the versions it applies to, such as "2.0.7 and older".
 
 ## Supported interactions
 
