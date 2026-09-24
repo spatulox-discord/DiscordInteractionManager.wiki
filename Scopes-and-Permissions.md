@@ -75,6 +75,21 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 An unknown name printed `Unknow permission in default_member_permissions: <name>` and was ignored. **If no name was known, the bitfield was `0`, which means administrators only**: a typo could hide the interaction from everybody but the administrators.
 </details>
 
+### Permissions added recently by Discord
+
+The permission names come from the installed version of `discord-api-types`. When Discord adds a permission, older versions have no name for it. For an interaction using such a permission:
+
+- "Save ... into local files" writes only the bitfield (`default_member_permissions`), without `default_member_permissions_string`, since the names would lose that permission. Deploy and update then send the bitfield as it is.
+- The listings and the details show it as `Unknown (<bit>)`, next to the known names.
+
+To use it in your own files, write the bitfield in `default_member_permissions`, or update the package to get its name.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+The saved names dropped the unknown permission. Since the names win over the bitfield, updating the interaction removed that permission from Discord, and when it was the only one, the interaction became usable by **everyone**. The listings did not show it either.
+</details>
+
 ### Server permission overrides
 
 `default_member_permissions` is only the **default**. In each server, admins can override it in **Server Settings > Integrations > your bot**: allow or deny the interaction for some roles, members or channels.

@@ -193,7 +193,7 @@ Options:
 | Line | Content |
 |---|---|
 | Title | `/name - description` for a slash command, the name for a context menu. In parentheses: the type, then the scope with its IDs (`global, ID <id>` or `global, ID not deployed`; for a guild interaction, each guild with its ID or `not deployed`). |
-| `Permissions` | The permission names, `Administrators only`, or `Everyone`. Computed like when deploying (see [[Scopes and Permissions|Scopes-and-Permissions#permissions]]). |
+| `Permissions` | The permission names (and `Unknown (<bit>)` for a permission [too recent](Scopes-and-Permissions#permissions-added-recently-by-discord) to have a name), `Administrators only`, or `Everyone`. Computed like when deploying (see [[Scopes and Permissions|Scopes-and-Permissions#permissions]]). |
 | `Contexts` | `SERVER_CHANNEL`, `BOT_DM`, `GROUP_DM`, or `Discord default` when the field is not set. |
 | `Integration` | `GUILD_INSTALL`, `USER_INSTALL`, or `Discord default`. |
 | `NSFW` | `yes` or `no`. |
@@ -304,7 +304,7 @@ With `_dev` folders in [[dev mode|Dev-Mode]]. Example of a saved global interact
 }
 ```
 
-The Discord fields are the ones returned by Discord, the last three are added by the CLI. A saved guild interaction has `"command_scope": "guild"` and `"id": { "<guildId>": "<commandId>" }`.
+The Discord fields are the ones returned by Discord, the last three are added by the CLI. `default_member_permissions_string` is left out when the bitfield contains a permission that `discord-api-types` has no name for yet (see [[Scopes and Permissions|Scopes-and-Permissions#permissions-added-recently-by-discord]]). A saved guild interaction has `"command_scope": "guild"` and `"id": { "<guildId>": "<commandId>" }`.
 
 - The file name is the interaction name. Characters that are not allowed in file names (`/ \ : * ? " < > |`) are replaced by `_`.
 - When two interactions have the same name (a user and a message context menu can), the second one gets its type as suffix: `Report_3.json`.
