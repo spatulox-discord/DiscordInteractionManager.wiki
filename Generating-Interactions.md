@@ -225,7 +225,10 @@ See [[Scopes and Permissions|Scopes-and-Permissions]].
 ## Saving the file
 
 1. The final JSON is printed.
-2. `Filename :` the name without extension (`.json` is removed if you type it, and `.json` alone is refused). `/`, `\`, `.`, `..`, the characters Windows refuses (`: * ? " < > |`) and the Windows device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT1` to `LPT9`, in any case) are refused, so the file can be written on every system, and a name starting with `example` is asked again (`Files whose name starts with "example" are ignored, choose another name`), since such a file would never be read.
+2. `Filename :` the name without extension (`.json` is removed if you type it). These names are refused and asked again:
+   - `.json` alone, `.`, `..`, and names containing `/` or `\`,
+   - names Windows cannot write, so the file works on every system: the characters `: * ? " < > |`, and the names reserved by Windows (`CON`, `AUX`, `NUL`, `COM1`..., in any case),
+   - names starting with `example` (`Files whose name starts with "example" are ignored, choose another name`), since such a file would never be read.
 3. If the file exists: `"<name>" already exists. Overwrite? (y/n)`. Answer `n` to type another name.
 4. `Save this file? (y/n)`: `n` cancels, nothing is written.
 5. `File saved: ./handlers/commands/<name>.json`, or `The file could not be saved` if the write failed.

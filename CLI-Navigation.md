@@ -18,7 +18,7 @@ Choose an option (or "exit" to quit):
 
 - Type the **number** of an option (menus start at `1`).
 - Type `exit` in any menu to quit the CLI. Use `Back` to go to the previous menu.
-- **Ctrl+C** quits right away, from any prompt and even while an action is running (exit code `130`). **Ctrl+D**, or the end of the input when answers are piped into `dim`, quits too (exit code `0`). An action stopped this way may have changed Discord without writing the new IDs in the files: a Deploy run again finds the same interactions on Discord (same name) and saves their IDs.
+- **Ctrl+C** quits right away, from any prompt and even while an action is running. **Ctrl+D**, or the end of the input when answers are piped into `dim`, quits too. An action stopped this way may have changed Discord without writing the new IDs in the files: a Deploy run again finds the same interactions on Discord (same name) and saves their IDs.
 - An unknown choice prints `Invalid choice`.
 - After an action, `Press Enter to continue...` waits before the menu is shown again.
 - If an action fails, the error is printed (`❌ ...`) and the CLI keeps running.
@@ -174,7 +174,7 @@ Type the index (a whole number, starting at `0`). If the bot is in no guild, `No
 
 The [[generators|Generating-Interactions#guild-specific-step]] show the same table but accept **several** numbers (`0,2`), or nothing to choose the guilds later.
 
-Guilds are fetched 200 at a time until all of them are loaded, so bots in many guilds see every guild.
+Every guild is listed, even for bots in many guilds.
 
 <details>
 <summary>2.0.7 and older</summary>

@@ -169,7 +169,7 @@ Nothing was printed while the guilds were fetched, and "Count" printed `Getting 
 
 ### Update in all their guilds
 
-Same as [Update](#update), for guild files only: each selected interaction is updated in every guild where it has an ID, in parallel. A failing guild is reported (`<name>: Guild <id>: <message>`) and does not stop the others. All the IDs of the file are kept.
+Same as [Update](#update), for guild files only: each selected interaction is updated in every guild where it has an ID. A failing guild is reported (`<name>: Guild <id>: <message>`) and does not stop the others. All the IDs of the file are kept.
 
 ### Delete from all guilds
 
@@ -219,8 +219,6 @@ Options:
 
 Each option shows its type, then `required`, the length limits (`length <min>-<max>`, 0 and 6000 when only one is set), `min` / `max` values, `autocomplete`, the allowed `channels` (for example `Text / Voice`), and its description. Choices are printed under the option as `name = value` (string values in quotes). Subcommands and groups show their own options below them.
 
-In the real CLI output, the name and the description of the title and of each option are separated by a long dash.
-
 <details>
 <summary>2.0.7 and older</summary>
 
@@ -232,8 +230,8 @@ There was no details view: only the table was printed, and options, contexts, in
 1. The files not deployed yet in the scope are listed (global files without `id`, or guild files where the chosen guild is `null`).
 2. Select the interactions (see [[selection|CLI-Navigation#selecting-interactions]]).
 3. For each interaction:
-   - **global**: `POST /applications/{app}/commands`, the returned ID is written in `id`.
-   - **guild**: `POST /applications/{app}/guilds/{guild}/commands`, the returned ID is written for that guild in `id`. On failure (`⚠️ Guild <id>: <message>`), the guild stays `null` so you can try again.
+   - **global**: the interaction is created, its ID is written in `id`.
+   - **guild**: the interaction is created in the chosen guild, its ID is written for that guild in `id`. On failure (`⚠️ Guild <id>: <message>`), the guild stays `null` so you can try again.
 4. `<n>/<total> deployed` is printed.
 
 After the creation, the file is read again and only its `id` changes (and `default_member_permissions`, updated to match `default_member_permissions_string` when it is set). You can keep editing the file while choosing the interactions: your edits are kept, they are sent at the next Update. If the file was removed, or its scope changed in the meantime, the interaction is still created but its ID is not saved:
@@ -279,10 +277,10 @@ The file was saved from the copy read when listing, with its new IDs: an edit ma
 
 Edit the file first, then run the update. The interactions deployed on Discord are shown first (`ACTUAL DEPLOYED ...`), then the local files you can update (`ACTUAL LOCAL ...`).
 
-What is sent (`PATCH`, globally or in the chosen guild):
+What is sent (globally or in the chosen guild):
 - only the [[fields known by Discord|Interaction-Files#fields-sent-to-discord]],
 - the permissions computed from the file ([[rules|Scopes-and-Permissions#permissions]]), `null` meaning everyone,
-- a reset value for the fields **removed from the file**, because Discord's PATCH only changes the fields it receives: `name_localizations: null`, `nsfw: false`, `contexts: null`, for slash commands `description_localizations: null`, `options: []`, and for global interactions `integration_types` set to the installation types of the application (the ones enabled in the Installation tab of the Developer Portal, which Discord also uses for a new interaction).
+- a reset value for the fields **removed from the file**, because Discord only changes the fields it receives: `name_localizations: null`, `nsfw: false`, `contexts: null`, for slash commands `description_localizations: null`, `options: []`, and for global interactions `integration_types` set to the installation types of the application (the ones enabled in the Installation tab of the Developer Portal, which Discord also uses for a new interaction).
 
 After the update, the file is read again, and only `default_member_permissions` changes, to match `default_member_permissions_string` when it is set. Its IDs, your own extra fields and the edits made while choosing the interactions stay in the file.
 

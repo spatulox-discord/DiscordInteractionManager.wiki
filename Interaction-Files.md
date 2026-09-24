@@ -109,7 +109,7 @@ A guild interaction is **one file for several guilds**: each guild gets its own 
 
 The ID is how the CLI finds the interaction on Discord for update and delete. Do not copy an ID from another bot or another environment: use the [[Dev Mode|Dev-Mode]] instead.
 
-The CLI writes a file into a temporary file first (`<name>.json.<pid>.tmp`), then renames it over the old one: a crash or a full disk never leaves a half written file with its IDs lost. A `.tmp` file left by a crash is never read and can be deleted.
+A crash or a full disk never leaves a half written file with its IDs lost. A `.tmp` file left next to your files by a crash is never read and can be deleted.
 
 <details>
 <summary>2.2.0 and older</summary>

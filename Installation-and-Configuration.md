@@ -2,14 +2,8 @@
 
 ## Requirements
 
-- **Node.js 18.17 or newer** (required by `undici`, which `@discordjs/rest` uses to send the requests).
+- **Node.js 18.17 or newer**.
 - A Discord bot token. The bot does not need to be online: the CLI only calls the Discord REST API.
-
-<details>
-<summary>2.2.0 and older</summary>
-
-The package declared Node 18, but needs 18.17 like `undici`.
-</details>
 
 ## Install
 
@@ -17,7 +11,7 @@ The package declared Node 18, but needs 18.17 like `undici`.
 npm install @spatulox/discord-interaction-manager
 ```
 
-The package installs a `dim` command (for "Discord Interaction Manager"). Its runtime dependencies are `@discordjs/rest`, `discord-api-types` and `dotenv`. You do not need `discord.js`.
+The package installs a `dim` command (for "Discord Interaction Manager"). You do not need `discord.js`.
 
 <details>
 <summary>2.0.7 and older</summary>
@@ -45,7 +39,7 @@ Run it from the root of your project: the default interaction folder (`./handler
 
 At startup the CLI:
 1. Reads `DISCORD_BOT_TOKEN`. If it is missing, it prints the error and exits.
-2. Calls `GET /applications/@me` with the token to get the **application ID** and the **bot name**. If the call fails (invalid token, no network), it prints `Cannot connect to Discord, check DISCORD_BOT_TOKEN and your connection (...)` and exits.
+2. Checks the token with Discord and gets the **application ID** and the **bot name**. If the call fails (invalid token, no network), it prints `Cannot connect to Discord, check DISCORD_BOT_TOKEN and your connection (...)` and exits.
 3. Shows the main menu, with `Connected as "<bot name>"`.
 
 ## Environment variables
