@@ -1,0 +1,19 @@
+# Changelog
+
+The full list of changes, version by version, is in [`CHANGELOG.md`](https://github.com/spatulox-discord/DiscordInteractionManager/blob/main/CHANGELOG.md) in the repository.
+
+Main steps:
+
+| Version | Highlights |
+|---|---|
+| 2.1.0 | `DISCORD_BOT_CLIENTID` and `discord.js` no longer needed, only Discord fields are sent, update resets removed fields, generators follow Discord's option rules, `dm_permission` step removed, many fixes. |
+| 2.0.7 | `discord.js` becomes a peer dependency, context menus no longer get a description. |
+| 2.0.1 | Local files are validated. |
+| 2.0.0 | New file format: `command_scope` and an `id` record per guild, replacing `guild_ids`. |
+| 1.1.0 | Guild commands deployed to several guilds, "Count per guild". |
+| 1.0.21 | Save remote interactions into local files. |
+| 1.0.15 | Dev mode (`DISCORD_BOT_DEV`). |
+| 1.0.3 | `DISCORD_INTERACTION_FOLDER`, NSFW flag. |
+| 1.0.0 | First version. |
+
+Each page of this wiki describes the behavior of older versions in collapsible blocks.

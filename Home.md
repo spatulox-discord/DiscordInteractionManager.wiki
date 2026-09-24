@@ -1,1 +1,58 @@
-Welcome to the DiscordInteractionManager wiki!
+# Discord Interaction Manager
+
+**Discord Interaction Manager** (`dim`) is an interactive terminal tool to generate, deploy, list, update and delete the interactions of a Discord bot: slash commands and context menus, globally or for specific guilds.
+
+Your interactions live as JSON files in your project. The CLI keeps them in sync with Discord and writes the Discord IDs back into the files, so you always know what is deployed, where, and with which permissions.
+
+> This wiki documents version **2.1.0**. When a behavior changed, the previous behavior is described in a collapsible block like the one below.
+
+<details>
+<summary>Example: 2.0.7 and older</summary>
+
+- `DISCORD_BOT_CLIENTID` was required in addition to `DISCORD_BOT_TOKEN`.
+</details>
+
+## Supported interactions
+
+| Type | Discord name | Folder |
+|---|---|---|
+| `1` | Slash command (`CHAT_INPUT`) | `commands/` |
+| `2` | User context menu | `context_menu/` |
+| `3` | Message context menu | `context_menu/` |
+
+Not supported:
+- **Message components** (buttons, select menus, modals): they are not registered on Discord, your bot sends them at runtime.
+- **Activities**: they are a complete game feature, not a static interaction.
+
+## Pages
+
+1. [[Installation and Configuration|Installation-and-Configuration]]: install, run, environment variables, folder layout
+2. [[CLI Navigation|CLI-Navigation]]: menus, how to select interactions and guilds
+3. [[Interaction Files|Interaction-Files]]: the JSON format of the local files
+4. [[Generating Interactions|Generating-Interactions]]: the slash command and context menu generators
+5. [[Managing Interactions|Managing-Interactions]]: list, deploy, update, delete
+6. [[Scopes and Permissions|Scopes-and-Permissions]]: global vs guild interactions, permissions
+7. [[Dev Mode|Dev-Mode]]: keep a dev bot and a prod bot apart
+8. [[Troubleshooting]]: error messages and what to do
+9. [[Contributing]]: build, test, code structure
+10. [[Changelog]]
+
+## Quick start
+
+```bash
+npm install @spatulox/discord-interaction-manager
+echo 'DISCORD_BOT_TOKEN=your-bot-token' > .env
+npx dim
+```
+
+Then:
+1. `Generate Files` to create a slash command or a context menu file.
+2. `Manage Interactions` > `Command Manager` (or `ContextMenu Manager`) > `Deploy local` to send it to Discord.
+3. Edit the file, then `Update remote` to apply your changes.
+
+## Discord documentation
+
+This wiki assumes you know how Discord interactions work. If not, see:
+- [Interactions overview](https://docs.discord.com/developers/interactions/overview)
+- [Receiving and responding](https://docs.discord.com/developers/interactions/receiving-and-responding)
+- [Application commands](https://docs.discord.com/developers/interactions/application-commands): [slash commands](https://docs.discord.com/developers/interactions/application-commands#slash-commands), [user commands](https://docs.discord.com/developers/interactions/application-commands#user-commands), [message commands](https://docs.discord.com/developers/interactions/application-commands#message-commands)

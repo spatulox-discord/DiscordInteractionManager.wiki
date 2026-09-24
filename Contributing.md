@@ -1,0 +1,67 @@
+# Contributing
+
+Repository: https://github.com/spatulox-discord/DiscordInteractionManager
+
+## Setup
+
+```bash
+git clone https://github.com/spatulox-discord/DiscordInteractionManager.git
+cd DiscordInteractionManager
+npm install
+cp .env.example .env   # then set DISCORD_BOT_TOKEN
+```
+
+Use a test bot: the CLI really creates, updates and deletes interactions.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run build` | Bundles `src/cli/MainCLI.ts` into `dist/MainCLI.js` with tsup (CommonJS, minified). Dependencies stay external. |
+| `npm run cli` | Runs the built CLI. |
+| `npm run dev` | Build, then run. |
+| `npm test` | Runs every `src/**/*.test.ts` with `node:test` and `tsx`. |
+| `npm run type-check` | `tsc --noEmit`. |
+| `npm run pub:patch` / `pub:minor` / `pub:major` | Bumps the version and publishes on npm. |
+
+`prepublishOnly` runs the type check, the tests and the build before every publish. Only `dist/` is published (`files` in `package.json`).
+
+## Code structure
+
+```
+src/
+├── Env.ts                          environment variables (token, dev mode, folder)
+├── type/FolderName.ts              folder names: commands, context_menu
+├── utils/
+│   ├── DiscordRegex.ts             snowflake and command name regexes
+│   ├── FileManager.ts              JSON read/write, safe file names
+│   ├── Log.ts                      timestamped logs
+│   └── PathUtils.ts                builds <folder>/<type>[_dev] paths
+└── cli/
+    ├── MainCLI.ts                  entry point (bin "dim"), fetches the application, main menu
+    ├── BaseCLI.ts                  menu loop, help, back navigation
+    ├── GuildSelector.ts            lists the bot guilds (paginated) and asks for one
+    ├── type/InteractionType.ts     types of the local files and Discord enums
+    ├── enum/Listing.ts             which local files to list (deployed / local)
+    ├── utils/
+    │   ├── Prompt.ts               readline prompts (required input, yes/no)
+    │   └── Utils.ts                index lists, permission names <-> bitfield
+    ├── interactions/
+    │   ├── BaseInteractionManager.ts   list / deploy / update / delete, file sync
+    │   ├── InteractionManager.ts       CommandManager (type 1), ContextMenuManager (types 2, 3)
+    │   ├── InteractionPayload.ts       file <-> Discord payload, permissions resolution
+    │   └── InteractionValidator.ts     local file validation
+    ├── InteractionCLI/             "Manage Interactions" menus
+    └── GenerationCLI/              "Generate Files" menus and generators
+```
+
+Main flows:
+- **Menus**: every screen extends `BaseCLI` and declares a `menuSelection` list. An action returns a new `BaseCLI` (sub menu), `BACK`, or runs a task.
+- **Discord calls**: `@discordjs/rest` with the routes of `discord-api-types/v10`. No gateway connection, no `discord.js`.
+- **Payload**: `InteractionPayload.toDiscord` keeps only the Discord fields and computes the permissions; `toDiscordPatch` adds the reset values for update; `fromDiscord` turns a Discord interaction into the local format.
+
+## Guidelines
+
+- Add or update the tests next to the file you change (`*.test.ts`).
+- Record user visible changes in `CHANGELOG.md`, under "Unreleased".
+- Update this wiki when a behavior changes: describe the new behavior, and move the old one into a `<details>` block with the version range.

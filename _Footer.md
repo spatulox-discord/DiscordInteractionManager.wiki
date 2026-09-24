@@ -1,0 +1,1 @@
+[npm package](https://www.npmjs.com/package/@spatulox/discord-interaction-manager) · [Report a bug](https://github.com/spatulox-discord/DiscordInteractionManager/issues) · [Source](https://github.com/spatulox-discord/DiscordInteractionManager)

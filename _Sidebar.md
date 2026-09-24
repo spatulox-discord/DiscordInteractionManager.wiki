@@ -1,0 +1,19 @@
+**[[Home]]**
+
+**Getting started**
+- [[Installation and Configuration|Installation-and-Configuration]]
+- [[CLI Navigation|CLI-Navigation]]
+
+**Interactions**
+- [[Interaction Files|Interaction-Files]]
+- [[Generating Interactions|Generating-Interactions]]
+- [[Managing Interactions|Managing-Interactions]]
+- [[Scopes and Permissions|Scopes-and-Permissions]]
+- [[Dev Mode|Dev-Mode]]
+
+**Help**
+- [[Troubleshooting]]
+- [[Contributing]]
+- [[Changelog]]
+
+Documents version 2.1.0

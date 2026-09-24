@@ -1,0 +1,184 @@
+# Interaction Files
+
+Each interaction is one JSON file:
+- slash commands in `<folder>/commands/`
+- context menus in `<folder>/context_menu/`
+
+`<folder>` is `./handlers` by default (see [[Installation and Configuration|Installation-and-Configuration]]). The file name does not matter, except that files whose name **starts with** `example` (any case) are ignored.
+
+You can write these files by hand, create them with the [[generators|Generating-Interactions]], or start from the files saved with "Save global ... into local file".
+
+## Examples
+
+A global slash command, already deployed:
+
+```json
+{
+  "command_scope": "global",
+  "name": "ping",
+  "description": "Check the bot latency",
+  "type": 1,
+  "default_member_permissions_string": ["ManageMessages"],
+  "default_member_permissions": "8192",
+  "contexts": [0, 1],
+  "integration_types": [0],
+  "options": [
+    {
+      "type": 5,
+      "name": "ephemeral",
+      "description": "Only show the answer to you",
+      "required": false
+    }
+  ],
+  "id": "1283746501928374650"
+}
+```
+
+A message context menu for two guilds, deployed in the first one only:
+
+```json
+{
+  "command_scope": "guild",
+  "name": "Translate",
+  "type": 3,
+  "id": {
+    "123456789012345678": "1283746501928374999",
+    "234567890123456789": null
+  }
+}
+```
+
+## Fields
+
+### Fields used by the CLI only
+
+These fields are **never sent to Discord**.
+
+| Field | Type | Description |
+|---|---|---|
+| `command_scope` | `"global"` or `"guild"` | **Required.** Where the interaction is deployed. |
+| `id` | depends on the scope | Discord ID(s), written by the CLI. See [below](#the-id-field). |
+| `default_member_permissions_string` | `string[]` | Permission names, converted to `default_member_permissions` when sending. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]]. |
+
+Any other field that Discord does not know (a comment, your own metadata...) is **kept** in the file when the CLI rewrites it, and is not sent either.
+
+### Fields sent to Discord
+
+Only these fields are sent when deploying or updating:
+
+| Field | Slash command | Context menu | Notes |
+|---|---|---|---|
+| `type` | `1` | `2` (user) or `3` (message) | **Required.** |
+| `name` | required | required | Slash command names are lowercase, 1 to 32 characters. Context menu names are 1 to 32 characters, spaces and case allowed. |
+| `name_localizations` | yes | yes | |
+| `description` | **required** | never sent | 1 to 100 characters. |
+| `description_localizations` | yes | never sent | |
+| `options` | yes | never sent | Options, subcommands and groups. |
+| `default_member_permissions` | yes | yes | Always sent, computed from the permission fields (`null` = everyone). |
+| `contexts` | yes | yes | `0` guild channels, `1` bot DM, `2` group DMs and other DMs. |
+| `integration_types` | yes | yes | `0` guild install, `1` user install. |
+| `nsfw` | yes | yes | |
+| `dm_permission` | yes | yes | Deprecated by Discord, use `contexts` instead. Still sent if present. |
+| `default_permission` | yes | yes | Deprecated by Discord. Still sent if present. |
+
+`description`, `description_localizations` and `options` are dropped for context menus, even if they are in the file, because Discord rejects them.
+
+The field names and values are the ones of the Discord API, see [Application command object](https://docs.discord.com/developers/interactions/application-commands#application-command-object).
+
+<details>
+<summary>2.0.7 and older</summary>
+
+- The whole file was sent to Discord, including `command_scope`, `id` and the internal `filename`.
+- Fields such as `name_localizations`, or your own fields, could be lost when the CLI rewrote the file.
+- 2.0.6 and older: context menus were given a default `"Context menu"` description, which Discord rejects (fixed in 2.0.7). Descriptions and options present in a context menu file were still sent until 2.1.0.
+</details>
+
+## The `id` field
+
+The CLI fills `id` when an interaction is deployed and cleans it when it is deleted. Its shape depends on `command_scope`:
+
+| `command_scope` | `id` | Meaning |
+|---|---|---|
+| `global` | absent | Not deployed. |
+| `global` | `"1283..."` | Deployed, this is the Discord ID. |
+| `guild` | `{ "<guildId>": null }` | Must be deployed in this guild, not done yet. |
+| `guild` | `{ "<guildId>": "1283..." }` | Deployed in this guild, with this Discord ID. |
+
+A guild interaction is **one file for several guilds**: each guild gets its own Discord ID. `id` is required for guild interactions and must be an object.
+
+The ID is how the CLI finds the interaction on Discord for update and delete. Do not copy an ID from another bot or another environment: use the [[Dev Mode|Dev-Mode]] instead.
+
+## Validation
+
+Every file is checked when it is read. An invalid file is skipped and reported with `Invalid interaction file <path>: <reason>`:
+
+| Rule | Error message |
+|---|---|
+| The file contains a JSON object | `Expected an interaction object, got array` |
+| `name` is a non empty string | `Expected 'name' string, got ...` |
+| `type` is `1`, `2` or `3` | `Expected SlashCommand (1) or ContextMenuCommand (2\|3), got type ...` |
+| A slash command has a string `description` | `Expected SlashCommand 'description' string, got ...` |
+| `default_member_permissions_string`, if present, is a list of strings | `Expected 'default_member_permissions_string' string[], got ...` |
+| `command_scope` is `global` or `guild` | `Expected 'command_scope' 'guild'\|'global', got ...` |
+| A guild interaction has an `id` object | `Expected guild 'id' Record<string, string\|null>, got ...` |
+| A global interaction has no `id`, or a string `id` | `Expected global 'id' string\|undefined, got ...` |
+
+A file that is not valid JSON is reported with `Failed to read JSON file <path>: ...`.
+
+The CLI does not check everything Discord checks (option rules, lengths...). Discord reports those errors when you deploy or update.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+- 2.0.1 to 2.0.7: `default_member_permissions_string` was not checked, and an unreadable file could be reported twice.
+- Before 2.0.1: files were not validated at all.
+</details>
+
+## Ignored files
+
+Files whose name **starts with** `example` (`example.json`, `Example_ban.json`...) are ignored by the listings, deploy and update. Use this to keep templates next to your real interactions.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+1.0.16 to 2.0.7: any file whose name **contains** `example` was ignored (`my_example_cmd.json` too).
+</details>
+
+## Old file formats
+
+<details>
+<summary>Before 2.0.0: guild_ids</summary>
+
+Guild commands were written with a `guild_ids` list and no `command_scope`:
+
+```json
+{
+  "name": "ping",
+  "description": "Check the bot latency",
+  "type": 1,
+  "guild_ids": ["123456789012345678", "234567890123456789"]
+}
+```
+
+Before 1.0.20 the field was called `guildID`, and there was no `dm_permission` field.
+
+To migrate a file to the current format:
+1. Add `"command_scope": "guild"` (or `"global"` if there was no guild list).
+2. Replace `guild_ids` by an `id` object, with one key per guild.
+3. For each guild, put the Discord ID of the command if it is already deployed (see "List Specific commands for a Guild"), or `null` if not.
+
+```json
+{
+  "command_scope": "guild",
+  "name": "ping",
+  "description": "Check the bot latency",
+  "type": 1,
+  "id": {
+    "123456789012345678": "1283746501928374650",
+    "234567890123456789": null
+  }
+}
+```
+</details>
+
+Next: [[Generating Interactions|Generating-Interactions]]

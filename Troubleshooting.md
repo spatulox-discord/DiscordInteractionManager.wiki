@@ -1,0 +1,67 @@
+# Troubleshooting
+
+## At startup
+
+**`❌ Missing environment variable : DISCORD_BOT_TOKEN`**
+The token is not set. Add it to a `.env` file in the folder where you run `dim`, or export it in your shell. See [[Installation and Configuration|Installation-and-Configuration]].
+
+**`❌ Cannot connect to Discord, check DISCORD_BOT_TOKEN and your connection (...)`**
+The CLI could not read the application with the token. The message in parentheses comes from Discord or from the network. Usually the token is wrong or was regenerated: copy it again from the Bot tab of the Developer Portal.
+
+**`Missing environment variable : DISCORD_BOT_CLIENTID`**
+You are running 2.0.7 or older. Set `DISCORD_BOT_CLIENTID` to the application ID, or upgrade to 2.1.0 where it is not needed anymore.
+
+## Files
+
+**`No files found`**
+The folder is empty or does not exist. Check `DISCORD_INTERACTION_FOLDER`, `DISCORD_BOT_DEV` (dev mode reads the `_dev` folders), and the folder you run `dim` from. Files whose name starts with `example` are ignored.
+
+**`Failed to read directory ...`**
+The interaction folder does not exist yet. Generate a file, or create the folder.
+
+**`Failed to read JSON file <path>: ...`**
+The file is not valid JSON (trailing comma, comment, missing quote...).
+
+**`Invalid interaction file <path>: ...`**
+The file is valid JSON but not a valid interaction, the message says which field is wrong. See [[Interaction Files|Interaction-Files#validation]].
+
+**`Unknow permission in default_member_permissions: <name>`**
+A name in `default_member_permissions_string` is not a Discord permission. It is ignored. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]].
+
+## Selection
+
+**`Invalid number`**
+The selection contains something that is not an index of the table, or an index out of range. Nothing was done. See [[CLI Navigation|CLI-Navigation#selecting-interactions]].
+
+**`No commands(s) found` / `No context_menu(s) found`**
+Nothing to act on: for Deploy, every file is already deployed; for Update, no file has an ID; for Delete, nothing is registered on Discord in that scope.
+
+**`No available Guild`**
+The bot is in no guild. Invite it first.
+
+## Deploy, update, delete
+
+**`⚠️ Guild <id>: ...` or `⚠️  Global: ...`**
+Discord refused the creation. The message comes from Discord (invalid option, name already used, missing access to the guild...). For guild interactions, the failing guild stays `null` and can be deployed again.
+
+**`<name>: No Discord ID, cannot update ...` / `cannot delete ...`**
+The interaction has no `id`: deploy it first.
+
+**`<name>: No command ID for guild <id>`**
+You chose "specific" and a guild where this interaction is not deployed, or a global interaction (global interactions are updated with "global").
+
+**`<name>: Local file not found, the file was not updated`**
+Discord was updated but the local file could not be read again. Check the file.
+
+**`<name>: The scope differs from the local file, the file was not updated`**
+The file changed during the update. Discord was updated, check the file and run the update again.
+
+**An interaction I removed from a file is still on Discord**
+Removing a file does not delete anything. Use `Delete remote`.
+
+**My deployed interaction does not appear in Discord**
+The Discord client can keep an old list of interactions: reload it (Ctrl+R). Then check `contexts`, `integration_types` and the permissions: a member without the required permissions does not see the interaction.
+
+## Still stuck?
+
+Open an issue: https://github.com/spatulox-discord/DiscordInteractionManager/issues
