@@ -130,6 +130,10 @@ Every file is checked when it is read. An invalid file is skipped and reported w
 | `default_member_permissions_string`, if present, is a list of strings | `Expected 'default_member_permissions_string' string[], got ...` |
 | Every name of `default_member_permissions_string` is a Discord permission (case sensitive) | `Unknown permission in 'default_member_permissions_string': "..."` |
 | `default_member_permissions`, if present, is `null`, a string of digits (`"8"`) or a whole number | `Expected 'default_member_permissions' to be a permission bitfield or null, got ...` |
+| `options` of a slash command, if present, is a list of objects with a `type` (`1` to `11`), a string `name` and a string `description`, the same for the nested `options` | `Expected 'options[0].options[1].description' string, got ...` (the path of the invalid option) |
+| `contexts`, if present, is `null` or a list of `0`, `1`, `2` | `Expected 'contexts' list of 0, 1, 2, got ...` |
+| `integration_types`, if present, is `null` or a list of `0`, `1` | `Expected 'integration_types' list of 0, 1, got ...` |
+| `nsfw`, if present, is `true` or `false` | `Expected 'nsfw' boolean, got ...` |
 | `command_scope` is `global` or `guild` | `Expected 'command_scope' 'guild'\|'global', got ...` |
 | A guild interaction has an `id` object | `Expected guild 'id' Record<string, string\|null>, got ...` |
 | The keys of a guild `id` are guild IDs (17 to 20 digits) | `Expected guild IDs as keys of 'id', got ...` |
@@ -140,13 +144,14 @@ A file that is not valid JSON is reported with `Failed to read JSON file <path>:
 
 The type must also match the folder: slash commands (`1`) in `commands/`, context menus (`2`, `3`) in `context_menu/`. A file in the wrong folder is skipped and reported with `<path>: a Message Context Menu does not belong in the commands folder` (or `a Slash ... in the context_menu folder`). Move it to the right folder.
 
-The CLI does not check everything Discord checks (option rules, lengths...). Discord reports those errors when you deploy or update.
+The CLI does not check everything Discord checks (option rules, lengths, limits...). Discord reports those errors when you deploy or update.
 
 <details>
 <summary>2.2.0 and older</summary>
 
 - 2.2.0 and older: the type was not compared to the folder. A context menu in `commands/` was deployed by the Command Manager, which then never listed it from Discord nor cleaned its ID once deleted from the ContextMenu Manager.
 - 2.2.0 and older: unknown permission names were only ignored with a warning (see [[Scopes and Permissions|Scopes-and-Permissions#permissions]]).
+- 2.2.0 and older: `options`, `contexts`, `integration_types` and `nsfw` were not checked, a mistake was only reported by Discord, without the file name.
 - 2.2.0 and older: `default_member_permissions` was not checked. A value such as `"abc"` emptied the **whole** listing (every file disappeared), instead of only skipping that file.
 - 2.0.7 and older: the guild IDs and the interaction IDs were not checked, a mistyped ID only failed on Discord.
 - 2.0.1 to 2.0.7: `default_member_permissions_string` was not checked, and an unreadable file could be reported twice.
