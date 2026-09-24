@@ -159,7 +159,13 @@ Nothing was printed while the guilds were fetched, and "Count" printed `Getting 
 ```
 
 - The interactions of all guilds are grouped by **type and name**: an interaction deployed in 3 guilds is one line, with `Guilds` = 3. Its details show the ID in each guild.
-- `Local file` is the guild file with the same type and name, or `(none)` if the interaction only exists on Discord.
+- `Local file` is the guild file with the same type and name that holds one of its IDs, or else that targets one of its guilds. `(none)` if the interaction only exists on Discord, or if the only files with this name target other guilds.
+
+<details>
+<summary>2.3.1 and older</summary>
+
+`Local file` was found by type and name only: when several files defined the same name for different guilds, the same file was shown for every guild, even one it does not target.
+</details>
 
 ### Update in all their guilds
 
