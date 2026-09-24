@@ -54,7 +54,7 @@ Main menu
 │   │   │   ├── 8. Save this guild's commands into local files
 │   │   │   ├── 9. Change guild
 │   │   │   └── 10. Back
-│   │   ├── 3. commands in all guilds
+│   │   ├── 3. Commands in all guilds
 │   │   │   ├── 1. List guild commands deployed per guild
 │   │   │   ├── 2. Count commands per guild
 │   │   │   ├── 3. Update in all their guilds

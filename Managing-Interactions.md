@@ -9,7 +9,7 @@ Each manager only sees its own interaction types, on Discord and in the files. I
 ```
 1. Global commands            global interactions only
 2. Guild commands             asks for a guild once, then every action only applies to that guild
-3. commands in all guilds     guild interactions in every guild at once
+3. Commands in all guilds     guild interactions in every guild at once
 4. Back
 ```
 
