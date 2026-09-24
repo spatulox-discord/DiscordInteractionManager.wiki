@@ -109,6 +109,14 @@ A guild interaction is **one file for several guilds**: each guild gets its own 
 
 The ID is how the CLI finds the interaction on Discord for update and delete. Do not copy an ID from another bot or another environment: use the [[Dev Mode|Dev-Mode]] instead.
 
+The CLI writes a file into a temporary file first (`<name>.json.<pid>.tmp`), then renames it over the old one: a crash or a full disk never leaves a half written file with its IDs lost. A `.tmp` file left by a crash is never read and can be deleted.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+The files were overwritten in place: an interrupted write left a truncated file, then reported as invalid JSON, and its IDs had to be found again on Discord.
+</details>
+
 ## Validation
 
 Every file is checked when it is read. An invalid file is skipped and reported with `Invalid interaction file <path>: <reason>`:
