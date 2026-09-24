@@ -78,12 +78,6 @@ Choosing `Guild` asks for a guild (see [[CLI Navigation|CLI-Navigation#selecting
 | Save this guild's ... into local files | See [Save](#save-deployed-interactions-into-local-files). |
 | Change guild | Asks for another guild and stays in the Guild menu. |
 
-<details>
-<summary>2.0.7 and older</summary>
-
-The global + guild listing printed two tables (`Global Command` and `Specific Command to this guild`).
-</details>
-
 ### A file for several guilds
 
 A guild file can target several guilds:
@@ -135,12 +129,6 @@ Guild interactions (`"command_scope": "guild"`) in every guild the bot is in, at
 
 Listing and counting per guild send one request per guild, queued by Discord's rate limits: for a bot in hundreds of guilds it takes a while. In a terminal, the number of guilds already fetched is shown (`📡 12/340 guild(s) fetched`) and updated on the same line.
 
-<details>
-<summary>2.2.0 and older</summary>
-
-Nothing was printed while the guilds were fetched, and "Count" printed `Getting all guilds...` once they were already fetched.
-</details>
-
 ### List per guild
 
 ```
@@ -160,12 +148,6 @@ Nothing was printed while the guilds were fetched, and "Count" printed `Getting 
 
 - The interactions of all guilds are grouped by **type and name**: an interaction deployed in 3 guilds is one line, with `Guilds` = 3. Its details show the ID in each guild.
 - `Local file` is the guild file with the same type and name that holds one of its IDs, or else that targets one of its guilds. `(none)` if the interaction only exists on Discord, or if the only files with this name target other guilds.
-
-<details>
-<summary>2.3.1 and older</summary>
-
-`Local file` was found by type and name only: when several files defined the same name for different guilds, the same file was shown for every guild, even one it does not target.
-</details>
 
 ### Update in all their guilds
 
@@ -256,9 +238,7 @@ Rename one of the interactions, or remove the duplicated file.
 <summary>2.0.7 and older</summary>
 
 - The whole file content was sent, including `command_scope` and `id`.
-- Before 2.0.6, guild commands already deployed in every guild were still listed.
-- Before 2.0.0 guild commands used a `guild_ids` list (see [[Interaction Files|Interaction-Files#old-file-formats]]). 1.1.0 added deploying to several guilds with one ID per guild.
-- Before 1.0.21 the CLI checked the existing commands before deploying, instead of relying on Discord's upsert.
+- Before 2.0.0 guild commands used a `guild_ids` list (see [[Interaction Files|Interaction-Files#old-file-formats]]).
 </details>
 
 <details>
@@ -295,8 +275,6 @@ If the interaction was [already deleted on Discord](#interactions-already-delete
 - A guild update without a selected guild fell back to a global update, and one failing guild aborted the update for every guild.
 - The update stopped at the first interaction without a readable local file.
 - Administrators only commands became public, see [[Scopes and Permissions|Scopes-and-Permissions#administrators-only]].
-- 1.1.0 limited the update to deployed interactions (told apart by their ID). Before, update and delete could pick the interactions from the local files or from Discord (since 1.0.3).
-- 1.0.17 and older: guild commands were updated with the global route (fixed in 1.0.18).
 </details>
 
 <details>
@@ -347,9 +325,7 @@ The selected interactions were deleted right away, without confirmation, even wi
 <details>
 <summary>2.0.7 and older</summary>
 
-- A failed deletion still removed the ID from the local file.
-- Global deletions printed `deleted for undefined`.
-- 1.0.17 and older: guild commands could not be deleted, and commands could be deleted twice (fixed in 1.0.18).
+A failed deletion still removed the ID from the local file.
 </details>
 
 ## Save deployed interactions into local files
@@ -389,8 +365,6 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 - Only global interactions could be saved.
 - The raw name was used as file name: a `/` in the name broke the path, and a user and a message context menu with the same name overwrote each other.
 - The options, the `nsfw` flag and the localizations of slash commands were not saved.
-- Count per guild printed one header per guild.
-- 1.0.21 added this action. 1.1.0 added the global + guild listing and the separate "Count" action.
 </details>
 
 <details>

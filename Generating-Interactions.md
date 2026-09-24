@@ -49,8 +49,6 @@ Same as the slash command generator, see the sections below. A context menu has 
 - The contexts and integration types steps were mandatory.
 - Slash command and option names only accepted `a-z`, `0-9`, `-` and `_`, so names such as `liber-thé` were refused.
 - A context menu name made only of spaces was accepted.
-- 1.0.17 added the contexts step, 1.0.23 the integration types step.
-- 1.0.0 also had a modal generator, removed in 1.0.1.
 </details>
 
 <details>
@@ -85,7 +83,6 @@ To make a command visible to administrators only, see [[Scopes and Permissions|S
 
 - Permissions with an alias were listed twice.
 - The out of range number (equal to the list size) was accepted.
-- 1.0.2 and older: `default_member_permissions` was computed from the raw input instead of the selected permissions (fixed in 1.0.3).
 </details>
 
 ## Contexts and integration types
@@ -182,8 +179,7 @@ Channel types, separated by commas, or empty (or `all`) for every type. The valu
 <details>
 <summary>2.0.7 and older</summary>
 
-- The labels of `10` and `11` were swapped (`10` was shown as ThreadPublic, `11` as ThreadPublicAnnouncement). The values sent to Discord were right.
-- `13` (stage channels) could not be chosen.
+`13` (stage channels) could not be chosen.
 </details>
 
 <details>
@@ -193,8 +189,6 @@ Channel types, separated by commas, or empty (or `all`) for every type. The valu
 - Autocomplete was only offered for `STRING` options, and `NUMBER` options could not have choices.
 - `INTEGER` and `NUMBER` choice values were saved as strings, which Discord rejects.
 - Min/max values were not validated (a maximum below the minimum was accepted).
-- `ALL` in upper case produced `[NaN]`.
-- 2.0.4 and older: the options were not saved in the generated file (fixed in 2.0.5), and 2.0.2 and older crashed when a command had no option (fixed in 2.0.3).
 </details>
 
 ## Guild specific step
@@ -241,9 +235,6 @@ Slash commands go to `commands/`, context menus to `context_menu/` (with `_dev` 
 - 2.3.1 and older: `.json` alone was accepted as file name, and the file could not be saved at the end (`The file could not be saved`).
 - 2.3.1 and older: the characters and device names refused by Windows were accepted, and on Windows the file could not be saved at the end.
 - 2.2.0 and older: a name starting with `example` was accepted, and the generated file was then silently ignored.
-- 2.0.7 and older: `File saved` was printed even when the write failed, and saving a new file logged `[ERROR] Failed to read JSON file`.
-- 2.0.7 and older: a file name could contain path separators.
-- 1.0.22 and older: the context menu generator did not ask for a file name, and the name was not asked again when refusing to overwrite (changed in 1.0.23).
 </details>
 
 Next: [[Managing Interactions|Managing-Interactions]]

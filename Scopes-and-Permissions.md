@@ -141,11 +141,4 @@ You can also write the bitfield yourself. To get it, open the [Discord Developer
 
 See Discord's [permissions documentation](https://docs.discord.com/developers/topics/permissions) for the list of flags.
 
-<details>
-<summary>2.0.7 and older</summary>
-
-- Deprecated permission aliases (such as `ManageEmojisAndStickers`) were listed twice in the generator and in the listings.
-- 1.0.20 and older: a command without permissions failed to deploy, and the permission list was not checked to be a list (fixed in 1.0.21).
-</details>
-
 Next: [[Dev Mode|Dev-Mode]]

@@ -83,8 +83,6 @@ Since 2.1.0 the variable is ignored and can be removed from your `.env`: the ID 
 
 - A missing variable or an invalid token printed a stack trace, or the CLI kept running as "Unknown Bot".
 - `DISCORD_INTERACTION_FOLDER` exists since 1.0.3. An absolute path could not be created (`ENOENT`).
-- dotenv printed an advertising tip on every run.
-- 1.0.13: dotenv was removed, the variables had to be set in the environment. It is back since 1.0.14.
 </details>
 
 ## Folder layout

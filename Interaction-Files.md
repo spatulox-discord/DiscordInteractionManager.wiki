@@ -154,7 +154,7 @@ The CLI does not check everything Discord checks (option rules, lengths, limits.
 - 2.2.0 and older: `options`, `contexts`, `integration_types` and `nsfw` were not checked, a mistake was only reported by Discord, without the file name.
 - 2.2.0 and older: `default_member_permissions` was not checked. A value such as `"abc"` emptied the **whole** listing (every file disappeared), instead of only skipping that file.
 - 2.0.7 and older: the guild IDs and the interaction IDs were not checked, a mistyped ID only failed on Discord.
-- 2.0.1 to 2.0.7: `default_member_permissions_string` was not checked, and an unreadable file could be reported twice.
+- 2.0.1 to 2.0.7: `default_member_permissions_string` was not checked.
 - Before 2.0.1: files were not validated at all.
 </details>
 
@@ -163,10 +163,9 @@ The CLI does not check everything Discord checks (option rules, lengths, limits.
 Files whose name **starts with** `example` (`example.json`, `Example_ban.json`...) are never read: not by the listings, deploy and update, nor when the IDs are cleaned after a deletion. Use this to keep templates next to your real interactions, they do not even need to be valid.
 
 <details>
-<summary>2.2.0 and older</summary>
+<summary>2.0.7 and older</summary>
 
-- 2.1.0 to 2.2.0: cleaning the IDs after a deletion read the example files too, and reported the invalid ones.
-- 1.0.16 to 2.0.7: any file whose name **contains** `example` was ignored (`my_example_cmd.json` too).
+Since 1.0.16, any file whose name **contains** `example` was ignored (`my_example_cmd.json` too).
 </details>
 
 ## Old file formats

@@ -26,20 +26,19 @@ Choose an option (or "exit" to quit):
 <details>
 <summary>2.0.7 and older</summary>
 
-- A failing action stopped the whole CLI.
-- Menus opened each other recursively instead of looping, and an invalid choice was not reported.
+A failing action stopped the whole CLI.
 </details>
 
 <details>
 <summary>2.2.0 and older</summary>
 
-`exit` only left the current menu (same as `Back`): quitting from a Guild menu took several `exit`. The prompt was `Choose an option:`.
+`exit` only left the current menu (same as `Back`): quitting from a Guild menu took several `exit`.
 </details>
 
 <details>
 <summary>2.3.1 and older</summary>
 
-Ctrl+C did not stop the running action. The CLI stopped once the action was over, at the next question, with `❌ readline was closed` and exit code `1`.
+Ctrl+C did not stop the running action: the CLI only stopped once the action was over.
 </details>
 
 ## Menu tree
@@ -191,12 +190,6 @@ Every yes / no question ends with `(y/n)`. Answer `y`, `yes`, `n` or `no`, in an
 <summary>2.0.7 and older</summary>
 
 `Y` and `YES` in upper case were accepted but read as "no".
-</details>
-
-<details>
-<summary>2.2.0 and older</summary>
-
-Some questions had no `(y/n)` hint (`Autocomplete ?`, `Add Choices (25 max) ?`, `Another choice ?`), and `Other option ?` is now `Another option?`.
 </details>
 
 Next: [[Interaction Files|Interaction-Files]]
