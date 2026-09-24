@@ -120,6 +120,7 @@ Every file is checked when it is read. An invalid file is skipped and reported w
 | `type` is `1`, `2` or `3` | `Expected SlashCommand (1) or ContextMenuCommand (2\|3), got type ...` |
 | A slash command has a string `description` | `Expected SlashCommand 'description' string, got ...` |
 | `default_member_permissions_string`, if present, is a list of strings | `Expected 'default_member_permissions_string' string[], got ...` |
+| `default_member_permissions`, if present, is `null`, a string of digits (`"8"`) or a whole number | `Expected 'default_member_permissions' to be a permission bitfield or null, got ...` |
 | `command_scope` is `global` or `guild` | `Expected 'command_scope' 'guild'\|'global', got ...` |
 | A guild interaction has an `id` object | `Expected guild 'id' Record<string, string\|null>, got ...` |
 | The keys of a guild `id` are guild IDs (17 to 20 digits) | `Expected guild IDs as keys of 'id', got ...` |
@@ -131,8 +132,9 @@ A file that is not valid JSON is reported with `Failed to read JSON file <path>:
 The CLI does not check everything Discord checks (option rules, lengths...). Discord reports those errors when you deploy or update.
 
 <details>
-<summary>2.0.7 and older</summary>
+<summary>2.2.0 and older</summary>
 
+- 2.2.0 and older: `default_member_permissions` was not checked. A value such as `"abc"` emptied the **whole** listing (every file disappeared), instead of only skipping that file.
 - 2.0.7 and older: the guild IDs and the interaction IDs were not checked, a mistyped ID only failed on Discord.
 - 2.0.1 to 2.0.7: `default_member_permissions_string` was not checked, and an unreadable file could be reported twice.
 - Before 2.0.1: files were not validated at all.
