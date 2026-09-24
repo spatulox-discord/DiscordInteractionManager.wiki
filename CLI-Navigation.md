@@ -18,6 +18,7 @@ Choose an option (or "exit" to quit):
 
 - Type the **number** of an option (menus start at `1`).
 - Type `exit` in any menu to quit the CLI. Use `Back` to go to the previous menu.
+- **Ctrl+C** quits right away, from any prompt and even while an action is running (exit code `130`). **Ctrl+D**, or the end of the input when answers are piped into `dim`, quits too (exit code `0`). An action stopped this way may have changed Discord without writing the new IDs in the files: a Deploy run again finds the same interactions on Discord (same name) and saves their IDs.
 - An unknown choice prints `Invalid choice`.
 - After an action, `Press Enter to continue...` waits before the menu is shown again.
 - If an action fails, the error is printed (`❌ ...`) and the CLI keeps running.
@@ -33,6 +34,12 @@ Choose an option (or "exit" to quit):
 <summary>2.2.0 and older</summary>
 
 `exit` only left the current menu (same as `Back`): quitting from a Guild menu took several `exit`. The prompt was `Choose an option:`.
+</details>
+
+<details>
+<summary>2.3.1 and older</summary>
+
+Ctrl+C did not stop the running action. The CLI stopped once the action was over, at the next question, with `❌ readline was closed` and exit code `1`.
 </details>
 
 ## Menu tree
