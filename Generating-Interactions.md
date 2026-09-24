@@ -142,15 +142,24 @@ After `Add options/subcommands? (y/n)`, each option is built with:
 ### STRING
 - `Autocomplete? (y/n)`: if yes, choices are not asked (Discord does not allow both).
 - `Min length (0-6000)` and `Max Length (...-6000)`: whole numbers, optional (leave empty). The maximum is at least the minimum, and at least 1.
-- Choices (if no autocomplete): value of 1 to 100 characters.
+- Choices (if no autocomplete): value of 1 to 100 characters, within the min / max length.
 
 ### INTEGER and NUMBER
 - `Autocomplete? (y/n)`: if yes, choices are not asked.
 - `Min value` and `Max value`: optional. Whole numbers for `INTEGER`. The maximum is never below the minimum.
-- Choices (if no autocomplete): value must be a whole number (`INTEGER`) or a number (`NUMBER`), saved as a JSON number.
+- Choices (if no autocomplete): value must be a whole number (`INTEGER`) or a number (`NUMBER`) within the min / max value, saved as a JSON number.
 
 ### Choices
-`Add choices (25 max)? (y/n)`, then for each choice a **name** (up to 100 characters) and a **value**, and `Another choice? (y/n)`. The loop stops at 25 choices (`Maximum of 25 choices reached`).
+`Add choices (25 max)? (y/n)`, then for each choice a **name** (1 to 100 characters, trimmed) and a **value**, and `Another choice? (y/n)`. The loop stops at 25 choices (`Maximum of 25 choices reached`).
+
+- Names and values are unique: a name or a value already used is asked again (`01` and `1` are the same number).
+- Values follow the limits of the option given just before: between `Min value` and `Max value` for `INTEGER` and `NUMBER`, between `Min length` and `Max length` (and 1 to 100 characters) for `STRING`. The prompt shows them, for example `Choice value (integer, ≥ 1, ≤ 10, unique)`.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+Choices were not compared with each other nor with the limits of the option: an `INTEGER` option limited to 1-10 could offer 42, and two choices could share a name or a value.
+</details>
 
 ### CHANNEL
 Channel types, separated by commas, or empty (or `all`) for every type. The values are Discord's [channel types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types):
