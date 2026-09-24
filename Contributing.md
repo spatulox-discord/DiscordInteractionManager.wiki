@@ -28,6 +28,13 @@ The CLI runs on Node 18.17+, but the tests need **Node 21 or newer** (`npm test`
 
 `prepublishOnly` runs the type check, the tests and the build before every publish. Only `dist/` is published (`files` in `package.json`).
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request:
+
+1. On Node 22: `npm ci`, the type check, the tests and the build.
+2. On Node 18, 20, 22 and 24: the built CLI is started without token, and must exit with `Missing environment variable : DISCORD_BOT_TOKEN`. This checks that the published bundle and its dependencies load on every supported Node version.
+
 ## Code structure
 
 ```
