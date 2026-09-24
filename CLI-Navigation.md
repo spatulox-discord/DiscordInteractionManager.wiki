@@ -122,6 +122,10 @@ Table columns:
 Out of range numbers were silently dropped, and partially numeric input such as `1abc` or `1.5` was accepted.
 </details>
 
+## Seeing the details of an interaction
+
+After every List action, `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted, an invalid number asks again, and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
+
 ## Selecting a guild
 
 When you open a Guild menu or use "Change guild", the CLI fetches every guild the bot is in and prints them:

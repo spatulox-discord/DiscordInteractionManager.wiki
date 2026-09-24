@@ -25,6 +25,8 @@ Each manager only sees its own interaction types, on Discord and in the files. I
 | Count interactions per guild | | yes |
 | Change guild | | yes |
 
+After every List action, you can type numbers of the table to see the [details of these interactions](#interaction-details).
+
 What each action touches:
 
 | Action | Reads | Changes on Discord | Changes in the files |
@@ -52,8 +54,8 @@ Only global interactions (`"command_scope": "global"`). Guild files never appear
 
 | Menu | What it does |
 |---|---|
-| List deployed ... | The global interactions on Discord. |
-| List local ... files | The global files, deployed or not. |
+| List deployed ... | The global interactions on Discord, then [details](#interaction-details) on demand. |
+| List local ... files | The global files, deployed or not, then [details](#interaction-details) on demand. |
 | Deploy local | Lists the global files **without** `id`, then creates the selected ones. See [Deploy](#deploy). |
 | Update | Shows the global interactions on Discord, then the global files **with** an `id`, and updates the selected ones. See [Update](#update). |
 | Delete | Lists the global interactions on Discord and deletes the selected ones. See [Delete](#delete). |
@@ -65,9 +67,9 @@ Choosing `Guild` asks for a guild (see [[CLI Navigation|CLI-Navigation#selecting
 
 | Menu | What it does |
 |---|---|
-| List ... deployed in this guild | The interactions registered only in this guild. |
-| List all ... available in this guild (global + guild) | Two tables, global interactions and interactions specific to this guild: everything members of the guild can see. |
-| List local ... files for this guild | The guild files that have this guild in their `id`, deployed or not. |
+| List ... deployed in this guild | The interactions registered only in this guild, then [details](#interaction-details) on demand. |
+| List all ... available in this guild (global + guild) | One table with the global interactions and the interactions specific to this guild: everything members of the guild can see. The `GuildID` column shows `Global` for the global ones. Then [details](#interaction-details) on demand. |
+| List local ... files for this guild | The guild files that have this guild in their `id`, deployed or not, then [details](#interaction-details) on demand. |
 | Deploy local to this guild | Lists the guild files where this guild is `null`, then creates the selected ones **in this guild only**. |
 | Add a guild ... to this guild | Lists the guild files **not deployed in this guild**, even if they do not target it, then creates the selected ones in this guild and adds it to their `id`. See [below](#adding-a-guild-interaction-to-another-guild). |
 | Update in this guild | Shows the guild interactions on Discord, then the guild files with an ID for this guild, and updates the selected ones **in this guild only**. |
@@ -75,6 +77,12 @@ Choosing `Guild` asks for a guild (see [[CLI Navigation|CLI-Navigation#selecting
 | Save this guild's ... into local files | See [Save](#save-deployed-interactions-into-local-files). |
 | Count ... per guild | One line per guild the bot is in: number of global interactions, of guild interactions, and total. |
 | Change guild | Asks for another guild and stays in the Guild menu. |
+
+<details>
+<summary>2.0.7 and older</summary>
+
+The global + guild listing printed two tables (`Global Command` and `Specific Command to this guild`).
+</details>
 
 ### A file for several guilds
 
@@ -110,6 +118,58 @@ The other guilds of the file are not touched. If Discord refuses the creation (`
 <summary>2.0.7 and older</summary>
 
 The guild had to be added by hand in the file (`"<guildId>": null`), then deployed.
+</details>
+
+## Interaction details
+
+The tables only show the name, type, description, permissions and IDs. After a List action, the CLI asks:
+
+```
+Numbers to see the details (separated by a comma, or Enter to go back):
+```
+
+- Type one or more numbers of the table (`0`, `0,2`) to print the details of these interactions. The question is asked again, so you can look at other interactions.
+- Press **Enter** to go back to the menu directly (no "Press Enter to continue").
+- An invalid or out of range number prints `Invalid number` and the question is asked again.
+- Nothing is asked when the table is empty.
+
+Example for a guild slash command read from a local file:
+
+```
+/wiki - Search the wiki   (Slash, guild, 123456789012345678 → 1283746501928374999, 234567890123456789 → not deployed)
+Permissions  : BanMembers
+Contexts     : SERVER_CHANNEL, BOT_DM
+Integration  : Discord default
+NSFW         : no
+Localizations: fr (name, description)
+File         : wiki.json
+Options:
+  ├─ search (SUB_COMMAND) - Search the wiki
+  │  ├─ query (STRING, required, length 1-100, autocomplete) - Words to search
+  │  └─ page (INTEGER, min 1) - Page number
+  │     choices: First = 1
+  └─ random (SUB_COMMAND) - Random page
+```
+
+| Line | Content |
+|---|---|
+| Title | `/name - description` for a slash command, the name for a context menu. In parentheses: the type, then the scope with its IDs (`global, ID <id>` or `global, ID not deployed`; for a guild interaction, each guild with its ID or `not deployed`). |
+| `Permissions` | The permission names, `Administrators only`, or `Everyone`. Computed like when deploying (see [[Scopes and Permissions|Scopes-and-Permissions#permissions]]). |
+| `Contexts` | `SERVER_CHANNEL`, `BOT_DM`, `GROUP_DM`, or `Discord default` when the field is not set. |
+| `Integration` | `GUILD_INSTALL`, `USER_INSTALL`, or `Discord default`. |
+| `NSFW` | `yes` or `no`. |
+| `Localizations` | Only if the interaction has some: each locale with the localized fields (`name`, `description`). |
+| `File` | Only for local files: the file name. |
+| `Options` | Slash commands only: the options as a tree, or `none`. |
+
+Each option shows its type, then `required`, the length limits (`length <min>-<max>`, 0 and 6000 when only one is set), `min` / `max` values, `autocomplete`, the allowed `channels` (for example `Text / Voice`), and its description. Choices are printed under the option as `name = value` (string values in quotes). Subcommands and groups show their own options below them.
+
+In the real CLI output, the name and the description of the title and of each option are separated by a long dash.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+There was no details view: only the table was printed, and options, contexts, integration types, NSFW and localizations could only be read in the files.
 </details>
 
 ## Deploy

@@ -49,6 +49,7 @@ src/
     ├── interactions/
     │   ├── BaseInteractionManager.ts   list / deploy / update / delete, file sync
     │   ├── InteractionManager.ts       CommandManager (type 1), ContextMenuManager (types 2, 3)
+    │   ├── InteractionDetails.ts       details view printed after a listing, type and permission labels
     │   ├── InteractionPayload.ts       file <-> Discord payload, permissions resolution
     │   └── InteractionValidator.ts     local file validation
     ├── InteractionCLI/             "Manage Interactions" menus
@@ -61,7 +62,7 @@ src/
 ```
 
 Main flows:
-- **Menus**: every screen extends `BaseCLI` and declares a `menuSelection` list. An action returns a new `BaseCLI` (sub menu), `BACK`, or runs a task.
+- **Menus**: every screen extends `BaseCLI` and declares a `menuSelection` list. An action returns a new `BaseCLI` (sub menu), `BACK`, `NO_PAUSE` (the action already waited for the user, skip "Press Enter to continue"), or runs a task.
 - **Discord calls**: `@discordjs/rest` with the routes of `discord-api-types/v10`. No gateway connection, no `discord.js`.
 - **Payload**: `InteractionPayload.toDiscord` keeps only the Discord fields and computes the permissions; `toDiscordPatch` adds the reset values for update; `fromDiscord` turns a Discord interaction into the local format.
 
