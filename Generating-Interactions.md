@@ -161,34 +161,29 @@ Choices were not compared with each other nor with the limits of the option: an 
 ### CHANNEL
 Channel types, separated by commas, or empty (or `all`) for every type. The values are Discord's [channel types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types):
 
-| Value | Label in the CLI | Discord channel type | Description |
-|---|---|---|---|
-| `0` | Text | `GUILD_TEXT` | text channel |
-| `2` | Voice | `GUILD_VOICE` | voice channel |
-| `4` | Category | `GUILD_CATEGORY` | category containing up to 50 channels |
-| `5` | Announcement | `GUILD_ANNOUNCEMENT` | channel users can follow and crosspost (formerly news) |
-| `10` | ThreadAnnouncement | `ANNOUNCEMENT_THREAD` | thread in an announcement channel |
-| `11` | ThreadPublic | `PUBLIC_THREAD` | thread in a text or forum channel |
-| `12` | ThreadPrivate | `PRIVATE_THREAD` | thread only visible to invited members and `MANAGE_THREADS` |
-| `13` | StageVoice | `GUILD_STAGE_VOICE` | voice channel for events with an audience |
-| `15` | Forum | `GUILD_FORUM` | channel that only contains threads |
-| `16` | Media | `GUILD_MEDIA` | like a forum, for media posts |
+| Value | Label in the CLI | Discord channel type |
+|---|---|---|
+| `0` | Text | `GUILD_TEXT` |
+| `2` | Voice | `GUILD_VOICE` |
+| `4` | Category | `GUILD_CATEGORY` |
+| `5` | Announcement | `GUILD_ANNOUNCEMENT` |
+| `10` | ThreadAnnouncement | `ANNOUNCEMENT_THREAD` |
+| `11` | ThreadPublic | `PUBLIC_THREAD` |
+| `12` | ThreadPrivate | `PRIVATE_THREAD` |
+| `13` | StageVoice | `GUILD_STAGE_VOICE` |
+| `15` | Forum | `GUILD_FORUM` |
+| `16` | Media | `GUILD_MEDIA` |
 
-`1` (`DM`), `3` (`GROUP_DM`) and `14` (`GUILD_DIRECTORY`, only in Student Hubs) are not offered.
-
-<details>
-<summary>2.0.7 and older</summary>
-
-`13` (stage channels) could not be chosen.
-</details>
+`1` (`DM`), `3` (`GROUP_DM`) and `14` (`GUILD_DIRECTORY`) are not offered.
 
 <details>
-<summary>2.0.7 and older</summary>
+<summary>2.0.7 and older: options</summary>
 
 - The Discord option rules were not enforced: subcommands could be mixed with options, `required` was asked for subcommands, option names could be duplicated, there was no 25 options limit, and required options were not moved first.
 - Autocomplete was only offered for `STRING` options, and `NUMBER` options could not have choices.
 - `INTEGER` and `NUMBER` choice values were saved as strings, which Discord rejects.
 - Min/max values were not validated (a maximum below the minimum was accepted).
+- `13` (stage channels) could not be chosen in the channel types.
 </details>
 
 ## Guild specific step
