@@ -68,6 +68,9 @@ Run Update on it: Discord answers that it no longer exists, and its ID is remove
 **`<name>: No command ID for guild <id>`**
 The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first ("Deploy local to this guild", or "Add a guild ... to this guild" if the file does not target the guild).
 
+**`<name>: deployed with the ID <id>, but <file> is missing or no longer global: the ID was not saved`** (or `no longer a guild ...: the new IDs were not saved`)
+The file was removed or its `command_scope` changed while you were choosing the interactions. The interaction exists on Discord: put the file back as it was and deploy it again, Discord finds it by its name and the ID is saved.
+
 **`<name>: Local file not found, the file was not updated`**
 Discord was updated but the local file could not be read again. Check the file.
 

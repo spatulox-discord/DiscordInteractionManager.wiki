@@ -35,7 +35,7 @@ What each action touches:
 | List | Discord, or the local files | nothing | nothing |
 | Deploy local | local files not deployed yet | creates the interactions | writes the new IDs |
 | Add to this guild | guild files not deployed in the guild | creates the interactions in the guild | adds the guild and its ID |
-| Update | local files already deployed | edits the interactions | rewrites the files with the result |
+| Update | local files already deployed | edits the interactions | updates the permission bitfield |
 | Delete | Discord | deletes the interactions | removes the deleted IDs, and the IDs of interactions [already deleted](#interactions-already-deleted-on-discord) |
 | Save | Discord | nothing | writes files in `generated_*` |
 
@@ -163,7 +163,7 @@ Nothing was printed while the guilds were fetched, and "Count" printed `Getting 
 
 ### Update in all their guilds
 
-Same as [Update](#update), for guild files only: each selected interaction is updated in every guild where it has an ID, in parallel. A failing guild is reported (`<name>: Guild <id>: <message>`) and does not stop the others. Then the file is rewritten with all its IDs.
+Same as [Update](#update), for guild files only: each selected interaction is updated in every guild where it has an ID, in parallel. A failing guild is reported (`<name>: Guild <id>: <message>`) and does not stop the others. All the IDs of the file are kept.
 
 ### Delete from all guilds
 
@@ -230,7 +230,13 @@ There was no details view: only the table was printed, and options, contexts, in
    - **guild**: `POST /applications/{app}/guilds/{guild}/commands`, the returned ID is written for that guild in `id`. On failure (`⚠️ Guild <id>: <message>`), the guild stays `null` so you can try again.
 4. `<n>/<total> deployed` is printed.
 
-If `default_member_permissions_string` is set, the file's `default_member_permissions` is updated to match what was sent.
+After the creation, the file is read again and only its `id` changes (and `default_member_permissions`, updated to match `default_member_permissions_string` when it is set). You can keep editing the file while choosing the interactions: your edits are kept, they are sent at the next Update. If the file was removed, or its scope changed in the meantime, the interaction is still created but its ID is not saved:
+
+```
+[ERROR] ping: deployed with the ID 1283746501928374650, but ping.json is missing or no longer global: the ID was not saved
+```
+
+Deploy the file again: Discord finds the interaction by its name and the ID is saved.
 
 > Discord treats a creation with the **name of an existing interaction** (same type, same scope) as an update of that interaction. Deploying a file whose name is already used on Discord therefore overwrites the existing interaction and links the file to it. Its ID, and the admins' permission overrides, are kept.
 
@@ -257,6 +263,12 @@ Rename one of the interactions, or remove the duplicated file.
 Duplicated local files were not reported.
 </details>
 
+<details>
+<summary>2.3.1 and older</summary>
+
+The file was saved from the copy read when listing, with its new IDs: an edit made to the file while choosing the interactions was lost. Update did the same.
+</details>
+
 ## Update
 
 Edit the file first, then run the update. The interactions deployed on Discord are shown first (`ACTUAL DEPLOYED ...`), then the local files you can update (`ACTUAL LOCAL ...`).
@@ -266,7 +278,7 @@ What is sent (`PATCH`, globally or in the chosen guild):
 - the permissions computed from the file ([[rules|Scopes-and-Permissions#permissions]]), `null` meaning everyone,
 - a reset value for the fields **removed from the file**, because Discord's PATCH only changes the fields it receives: `name_localizations: null`, `nsfw: false`, `contexts: null`, for slash commands `description_localizations: null`, `options: []`, and for global interactions `integration_types` set to the installation types of the application (the ones enabled in the Installation tab of the Developer Portal, which Discord also uses for a new interaction).
 
-After a successful update, the file is rewritten with what was sent. Its IDs are kept, including the IDs of the other guilds for a guild file. Your own extra fields stay in the file.
+After the update, the file is read again, and only `default_member_permissions` changes, to match `default_member_permissions_string` when it is set. Its IDs, your own extra fields and the edits made while choosing the interactions stay in the file.
 
 The interaction is found by its **ID**, so you can rename it by changing `name` and updating. You cannot change its type or its scope with an update, see [[Scopes and Permissions|Scopes-and-Permissions#changing-the-scope]].
 
