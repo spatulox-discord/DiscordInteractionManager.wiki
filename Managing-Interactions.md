@@ -224,6 +224,14 @@ If `default_member_permissions_string` is set, the file's `default_member_permis
 
 > Discord treats a creation with the **name of an existing interaction** (same type, same scope) as an update of that interaction. Deploying a file whose name is already used on Discord therefore overwrites the existing interaction and links the file to it. Its ID, and the admins' permission overrides, are kept.
 
+Two local files with the same type and name in the same scope (both global, or guild files sharing a guild) would end up as **one** interaction on Discord, with the same ID in both files: deleting one would clear the ID of the other. The local listings warn about them:
+
+```
+[WARN] ping.json and ping_copy.json both define the Slash "ping" globally: Discord keeps only one of them
+```
+
+Rename one of the interactions, or remove the duplicated file.
+
 <details>
 <summary>2.0.7 and older</summary>
 
@@ -231,6 +239,12 @@ If `default_member_permissions_string` is set, the file's `default_member_permis
 - Before 2.0.6, guild commands already deployed in every guild were still listed.
 - Before 2.0.0 guild commands used a `guild_ids` list (see [[Interaction Files|Interaction-Files#old-file-formats]]). 1.1.0 added deploying to several guilds with one ID per guild.
 - Before 1.0.21 the CLI checked the existing commands before deploying, instead of relying on Discord's upsert.
+</details>
+
+<details>
+<summary>2.2.0 and older</summary>
+
+Duplicated local files were not reported.
 </details>
 
 ## Update

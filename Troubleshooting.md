@@ -68,6 +68,9 @@ Discord was updated but the local file could not be read again. Check the file.
 **`<name>: The scope differs from the local file, the file was not updated`**
 The file changed during the update. Discord was updated, check the file and run the update again.
 
+**`<file> and <file> both define the ... "<name>" globally: Discord keeps only one of them`** (or `in guild <id>`)
+Two local files describe the same interaction in the same scope. Deploying both gives them the same ID. Rename one of them or remove the duplicate. See [[Managing Interactions|Managing-Interactions#deploy]].
+
 **An interaction I removed from a file is still on Discord**
 Removing a file does not delete anything. Use `Delete` in the Global menu, or `Delete from this guild` in the Guild menu.
 
