@@ -18,6 +18,7 @@ Each manager only sees its own interaction types, on Discord and in the files. I
 | List all available (global + guild) | | yes |
 | List local files | yes (global files) | yes (files targeting the guild) |
 | Deploy local | yes | yes (only to the chosen guild) |
+| Add a guild interaction to the guild | | yes (guild files that do not target the guild yet) |
 | Update | yes | yes (only in the chosen guild) |
 | Delete | yes | yes (only from the chosen guild) |
 | Save deployed interactions into files | yes, `generated_<folder>/` | yes, `generated_<folder>/<guildId>/` |
@@ -30,6 +31,7 @@ What each action touches:
 |---|---|---|---|
 | List | Discord, or the local files | nothing | nothing |
 | Deploy local | local files not deployed yet | creates the interactions | writes the new IDs |
+| Add to this guild | guild files not deployed in the guild | creates the interactions in the guild | adds the guild and its ID |
 | Update | local files already deployed | edits the interactions | rewrites the files with the result |
 | Delete | Discord | deletes the interactions | removes the deleted IDs |
 | Save | Discord | nothing | writes files in `generated_*` |
@@ -67,6 +69,7 @@ Choosing `Guild` asks for a guild (see [[CLI Navigation|CLI-Navigation#selecting
 | List all ... available in this guild (global + guild) | Two tables, global interactions and interactions specific to this guild: everything members of the guild can see. |
 | List local ... files for this guild | The guild files that have this guild in their `id`, deployed or not. |
 | Deploy local to this guild | Lists the guild files where this guild is `null`, then creates the selected ones **in this guild only**. |
+| Add a guild ... to this guild | Lists the guild files **not deployed in this guild**, even if they do not target it, then creates the selected ones in this guild and adds it to their `id`. See [below](#adding-a-guild-interaction-to-another-guild). |
 | Update in this guild | Shows the guild interactions on Discord, then the guild files with an ID for this guild, and updates the selected ones **in this guild only**. |
 | Delete from this guild | Lists the guild interactions of this guild on Discord and deletes the selected ones. |
 | Save this guild's ... into local files | See [Save](#save-deployed-interactions-into-local-files). |
@@ -85,6 +88,29 @@ A guild file can target several guilds:
 ```
 
 Deploy it from the Guild menu of **each** guild. Only the chosen guild gets an ID, the other guilds stay `null` (pending) in the file until you deploy them from their own Guild menu. The same goes for update: an update in one guild does not change the other guilds, and their IDs are kept in the file.
+
+### Adding a guild interaction to another guild
+
+To publish a guild interaction in a guild it does not target yet, you do not need to edit the file:
+
+1. Open the Guild menu of the new guild.
+2. `Add a guild ... to this guild`: every guild file not deployed in this guild is listed (files that do not list the guild, and files where it is still `null`).
+3. Select the interactions. Each one is created in this guild, and the guild is added to the file with its new ID:
+
+```json
+"id": {
+  "123456789012345678": "1283746501928374999",
+  "345678901234567890": "1283746501928375123"
+}
+```
+
+The other guilds of the file are not touched. If Discord refuses the creation (`⚠️ Guild <id>: ...`), the file is left as it was.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+The guild had to be added by hand in the file (`"<guildId>": null`), then deployed.
+</details>
 
 ## Deploy
 

@@ -13,7 +13,9 @@ Guild interactions are handy to test a command on one server, or to give a comma
 
 ### Adding a guild to a guild interaction
 
-Add the guild with `null`, then open the Guild menu of that guild and run [[Deploy local to this guild|Managing-Interactions#deploy]]:
+Open the Guild menu of the new guild and use [[Add a guild ... to this guild|Managing-Interactions#adding-a-guild-interaction-to-another-guild]]: the interaction is created there and the guild is added to the file with its ID.
+
+You can also edit the file: add the guild with `null`, then open the Guild menu of that guild and run [[Deploy local to this guild|Managing-Interactions#deploy]]:
 
 ```json
 "id": {

@@ -48,7 +48,7 @@ Discord refused the creation. The message comes from Discord (invalid option, na
 The interaction has no `id`: deploy it first.
 
 **`<name>: No command ID for guild <id>`**
-The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first.
+The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first ("Deploy local to this guild", or "Add a guild ... to this guild" if the file does not target the guild).
 
 **`<name>: Local file not found, the file was not updated`**
 Discord was updated but the local file could not be read again. Check the file.

@@ -48,12 +48,13 @@ Main menu
 │   │   │   ├── 2. List all commands available in this guild (global + guild)
 │   │   │   ├── 3. List local commands files for this guild
 │   │   │   ├── 4. Deploy local to this guild
-│   │   │   ├── 5. Update in this guild
-│   │   │   ├── 6. Delete from this guild
-│   │   │   ├── 7. Save this guild's commands into local files
-│   │   │   ├── 8. Count commands per guild
-│   │   │   ├── 9. Change guild
-│   │   │   └── 10. Back
+│   │   │   ├── 5. Add a guild commands to this guild
+│   │   │   ├── 6. Update in this guild
+│   │   │   ├── 7. Delete from this guild
+│   │   │   ├── 8. Save this guild's commands into local files
+│   │   │   ├── 9. Count commands per guild
+│   │   │   ├── 10. Change guild
+│   │   │   └── 11. Back
 │   │   └── 3. Back
 │   ├── 2. ContextMenu Manager                same menus, for context menus
 │   └── 3. Back
