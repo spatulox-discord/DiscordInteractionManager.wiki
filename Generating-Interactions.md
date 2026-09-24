@@ -14,7 +14,7 @@ Every prompt is validated: an empty or invalid answer prints a warning and the q
 
 ### 1/7 Base
 - **Name**: 1 to 32 characters, lowercase. Letters of any alphabet, digits, `-`, `_` and `'` (for example `ping`, `liber-thé`). This is Discord's name rule.
-- **Description**: 1 to 100 characters.
+- **Description**: 1 to 100 characters. Leading and trailing spaces are removed, a blank description is asked again.
 - **NSFW? (y/n)**: adds `"nsfw": true`.
 
 ### 2/7 Command Permissions
@@ -51,6 +51,12 @@ Same as the slash command generator, see the sections below. A context menu has 
 - A context menu name made only of spaces was accepted.
 - 1.0.17 added the contexts step, 1.0.23 the integration types step.
 - 1.0.0 also had a modal generator, removed in 1.0.1.
+</details>
+
+<details>
+<summary>2.2.0 and older</summary>
+
+Descriptions and choice names were saved as typed: the surrounding spaces counted in the length, and a description made of spaces was accepted, then rejected by Discord.
 </details>
 
 ## Permissions step
@@ -120,7 +126,7 @@ After `Add options/subcommands? (y/n)`, each option is built with:
    | `11` | `ATTACHMENT` | |
 
 2. **Option name**: same rule as the command name, and unique among its siblings.
-3. **Description**: 1 to 100 characters.
+3. **Description**: 1 to 100 characters, trimmed like the command description.
 4. **Required? (y/n)**: not asked for subcommands and groups.
 5. The extra questions of the type.
 6. `Another option? (y/n)`.
