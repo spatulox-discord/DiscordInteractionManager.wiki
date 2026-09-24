@@ -6,7 +6,7 @@ Each interaction is one JSON file:
 
 `<folder>` is `./handlers` by default (see [[Installation and Configuration|Installation-and-Configuration]]). The file name does not matter, except that files whose name **starts with** `example` (any case) are ignored.
 
-You can write these files by hand, create them with the [[generators|Generating-Interactions]], or start from the files saved with "Save global ... into local file".
+You can write these files by hand, create them with the [[generators|Generating-Interactions]], or start from the files saved with "Save deployed ... into local files" (see [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]]).
 
 ## Examples
 
@@ -165,7 +165,7 @@ Before 1.0.20 the field was called `guildID`, and there was no `dm_permission` f
 To migrate a file to the current format:
 1. Add `"command_scope": "guild"` (or `"global"` if there was no guild list).
 2. Replace `guild_ids` by an `id` object, with one key per guild.
-3. For each guild, put the Discord ID of the command if it is already deployed (see "List Specific commands for a Guild"), or `null` if not.
+3. For each guild, put the Discord ID of the command if it is already deployed (see "List ... deployed in this guild" in the Guild menu), or `null` if not.
 
 ```json
 {

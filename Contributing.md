@@ -52,6 +52,11 @@ src/
     │   ├── InteractionPayload.ts       file <-> Discord payload, permissions resolution
     │   └── InteractionValidator.ts     local file validation
     ├── InteractionCLI/             "Manage Interactions" menus
+    │   ├── InteractionCLI.ts           Command / ContextMenu manager choice
+    │   ├── InteractionManagerCLI.ts    Global / Guild scope choice
+    │   ├── ScopeInteractionCLI.ts      deploy / update / delete / save shared by both scopes
+    │   ├── GlobalInteractionCLI.ts     Global menu
+    │   └── GuildInteractionCLI.ts      Guild menu, bound to one guild
     └── GenerationCLI/              "Generate Files" menus and generators
 ```
 

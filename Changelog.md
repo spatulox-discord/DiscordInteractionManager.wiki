@@ -6,7 +6,7 @@ Main steps:
 
 | Version | Highlights |
 |---|---|
-| 2.1.0 | `DISCORD_BOT_CLIENTID` and `discord.js` no longer needed, only Discord fields are sent, update resets removed fields, generators follow Discord's option rules, `dm_permission` step removed, many fixes. |
+| 2.1.0 | Global / Guild menus, `DISCORD_BOT_CLIENTID` and `discord.js` no longer needed, only Discord fields are sent, update resets removed fields, generators follow Discord's option rules, `dm_permission` step removed, many fixes. |
 | 2.0.7 | `discord.js` becomes a peer dependency, context menus no longer get a description. |
 | 2.0.1 | Local files are validated. |
 | 2.0.0 | New file format: `command_scope` and an `id` record per guild, replacing `guild_ids`. |

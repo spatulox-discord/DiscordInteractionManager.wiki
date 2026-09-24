@@ -149,19 +149,27 @@ After `Add options/subcommands ? (y/n)`, each option is built with:
 ### CHANNEL
 Channel types, separated by commas, or empty (or `all`) for every type. The values are Discord's [channel types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types):
 
-| Value | Label in the CLI | Discord channel type |
-|---|---|---|
-| `0` | Text | `GUILD_TEXT` |
-| `2` | Voice | `GUILD_VOICE` |
-| `4` | Category | `GUILD_CATEGORY` |
-| `5` | Announcement | `GUILD_ANNOUNCEMENT` |
-| `10` | ThreadPublic | `ANNOUNCEMENT_THREAD` |
-| `11` | ThreadPublicAnnouncement | `PUBLIC_THREAD` |
-| `12` | ThreadPrivate | `PRIVATE_THREAD` |
-| `15` | Forum | `GUILD_FORUM` |
-| `16` | Media | `GUILD_MEDIA` |
+| Value | Label in the CLI | Discord channel type | Description |
+|---|---|---|---|
+| `0` | Text | `GUILD_TEXT` | text channel |
+| `2` | Voice | `GUILD_VOICE` | voice channel |
+| `4` | Category | `GUILD_CATEGORY` | category containing up to 50 channels |
+| `5` | Announcement | `GUILD_ANNOUNCEMENT` | channel users can follow and crosspost (formerly news) |
+| `10` | ThreadAnnouncement | `ANNOUNCEMENT_THREAD` | thread in an announcement channel |
+| `11` | ThreadPublic | `PUBLIC_THREAD` | thread in a text or forum channel |
+| `12` | ThreadPrivate | `PRIVATE_THREAD` | thread only visible to invited members and `MANAGE_THREADS` |
+| `13` | StageVoice | `GUILD_STAGE_VOICE` | voice channel for events with an audience |
+| `15` | Forum | `GUILD_FORUM` | channel that only contains threads |
+| `16` | Media | `GUILD_MEDIA` | like a forum, for media posts |
 
-Rely on the value and the Discord column: the CLI labels of `10` and `11` are swapped.
+`1` (`DM`), `3` (`GROUP_DM`) and `14` (`GUILD_DIRECTORY`, only in Student Hubs) are not offered.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+- The labels of `10` and `11` were swapped (`10` was shown as ThreadPublic, `11` as ThreadPublicAnnouncement). The values sent to Discord were right.
+- `13` (stage channels) could not be chosen.
+</details>
 
 <details>
 <summary>2.0.7 and older</summary>

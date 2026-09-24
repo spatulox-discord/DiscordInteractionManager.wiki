@@ -34,7 +34,7 @@ A name in `default_member_permissions_string` is not a Discord permission. It is
 The selection contains something that is not an index of the table, or an index out of range. Nothing was done. See [[CLI Navigation|CLI-Navigation#selecting-interactions]].
 
 **`No commands(s) found` / `No context_menu(s) found`**
-Nothing to act on: for Deploy, every file is already deployed; for Update, no file has an ID; for Delete, nothing is registered on Discord in that scope.
+Nothing to act on: for Deploy, every file of the scope is already deployed (or no guild file targets the chosen guild); for Update, no file of the scope has an ID; for Delete, nothing is registered on Discord in that scope.
 
 **`No available Guild`**
 The bot is in no guild. Invite it first.
@@ -48,7 +48,7 @@ Discord refused the creation. The message comes from Discord (invalid option, na
 The interaction has no `id`: deploy it first.
 
 **`<name>: No command ID for guild <id>`**
-You chose "specific" and a guild where this interaction is not deployed, or a global interaction (global interactions are updated with "global").
+The interaction has no ID for the chosen guild: it is not deployed there. Deploy it from that Guild menu first.
 
 **`<name>: Local file not found, the file was not updated`**
 Discord was updated but the local file could not be read again. Check the file.
@@ -57,7 +57,7 @@ Discord was updated but the local file could not be read again. Check the file.
 The file changed during the update. Discord was updated, check the file and run the update again.
 
 **An interaction I removed from a file is still on Discord**
-Removing a file does not delete anything. Use `Delete remote`.
+Removing a file does not delete anything. Use `Delete` in the Global menu, or `Delete from this guild` in the Guild menu.
 
 **My deployed interaction does not appear in Discord**
 The Discord client can keep an old list of interactions: reload it (Ctrl+R). Then check `contexts`, `integration_types` and the permissions: a member without the required permissions does not see the interaction.

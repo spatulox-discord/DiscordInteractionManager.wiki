@@ -47,8 +47,8 @@ npx dim
 
 Then:
 1. `Generate Files` to create a slash command or a context menu file.
-2. `Manage Interactions` > `Command Manager` (or `ContextMenu Manager`) > `Deploy local` to send it to Discord.
-3. Edit the file, then `Update remote` to apply your changes.
+2. `Manage Interactions` > `Command Manager` (or `ContextMenu Manager`) > `Global` (or `Guild` and a guild) > `Deploy local` to send it to Discord.
+3. Edit the file, then `Update` in the same menu to apply your changes.
 
 ## Discord documentation
 

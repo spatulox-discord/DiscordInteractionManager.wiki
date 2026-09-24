@@ -34,19 +34,28 @@ Choose an option:
 ```
 Main menu
 ├── 1. Manage Interactions
-│   ├── 1. Command Manager            slash commands
-│   │   ├── 1. List commands
-│   │   │   ├── 1. List Global commands
-│   │   │   ├── 2. List Specific commands for a Guild
-│   │   │   ├── 3. List commands for a Guild
-│   │   │   ├── 4. Count commands per Guilds
-│   │   │   ├── 5. Save global commands into local file
-│   │   │   └── 6. Back
-│   │   ├── 2. Deploy local
-│   │   ├── 3. Update remote
-│   │   ├── 4. Delete remote
-│   │   └── 5. Back
-│   ├── 2. ContextMenu Manager        same menus, for context menus
+│   ├── 1. Command Manager                    slash commands
+│   │   ├── 1. Global commands
+│   │   │   ├── 1. List deployed commands
+│   │   │   ├── 2. List local commands files
+│   │   │   ├── 3. Deploy local
+│   │   │   ├── 4. Update
+│   │   │   ├── 5. Delete
+│   │   │   ├── 6. Save deployed commands into local files
+│   │   │   └── 7. Back
+│   │   ├── 2. Guild commands                 asks for a guild first
+│   │   │   ├── 1. List commands deployed in this guild
+│   │   │   ├── 2. List all commands available in this guild (global + guild)
+│   │   │   ├── 3. List local commands files for this guild
+│   │   │   ├── 4. Deploy local to this guild
+│   │   │   ├── 5. Update in this guild
+│   │   │   ├── 6. Delete from this guild
+│   │   │   ├── 7. Save this guild's commands into local files
+│   │   │   ├── 8. Count commands per guild
+│   │   │   ├── 9. Change guild
+│   │   │   └── 10. Back
+│   │   └── 3. Back
+│   ├── 2. ContextMenu Manager                same menus, for context menus
 │   └── 3. Back
 ├── 2. Generate Files
 │   ├── 1. Generate Slash Command Template
@@ -56,7 +65,26 @@ Main menu
 └── 4. Exit
 ```
 
-Each action is described in [[Managing Interactions|Managing-Interactions]] and [[Generating Interactions|Generating-Interactions]]. `Help` prints a short summary with the folder layout and the links to this wiki and to the issue tracker.
+In the ContextMenu Manager, `commands` is replaced by `context_menu` in the labels. Each action is described in [[Managing Interactions|Managing-Interactions]] and [[Generating Interactions|Generating-Interactions]]. `Help` prints a short summary with the folder layout, the features and the links to this wiki and to the issue tracker.
+
+<details>
+<summary>2.0.7 and older</summary>
+
+There was no Global / Guild choice. Each manager showed:
+
+```
+1. List commands
+   ├── List Global commands
+   ├── List Specific commands for a Guild
+   ├── List commands for a Guild
+   ├── Count commands per Guilds
+   └── Save global commands into local file
+2. Deploy local
+3. Update remote     asked "y=global/n=specific", then a guild for "specific"
+4. Delete remote     asked "y=global/n=specific", then a guild for "specific"
+5. Back
+```
+</details>
 
 ## Selecting interactions
 
@@ -95,7 +123,7 @@ Out of range numbers were silently dropped, and partially numeric input such as 
 
 ## Selecting a guild
 
-When an action needs a guild, the CLI fetches every guild the bot is in and prints them:
+When you open a Guild menu or use "Change guild", the CLI fetches every guild the bot is in and prints them:
 
 ```
 Guilds Selection
@@ -113,7 +141,7 @@ Please select a guild to continue
 Enter guild index (0-1):
 ```
 
-Type the index (a whole number, starting at `0`). If the bot is in no guild, `No available Guild` is printed and the action stops.
+Type the index (a whole number, starting at `0`). If the bot is in no guild, `No available Guild` is printed and you stay in the current menu.
 
 Guilds are fetched 200 at a time until all of them are loaded, so bots in many guilds see every guild.
 

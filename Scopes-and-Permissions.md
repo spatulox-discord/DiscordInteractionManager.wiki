@@ -13,7 +13,7 @@ Guild interactions are handy to test a command on one server, or to give a comma
 
 ### Adding a guild to a guild interaction
 
-Add the guild with `null`, then run [[Deploy local|Managing-Interactions#deploy]]:
+Add the guild with `null`, then open the Guild menu of that guild and run [[Deploy local to this guild|Managing-Interactions#deploy]]:
 
 ```json
 "id": {
@@ -22,22 +22,22 @@ Add the guild with `null`, then run [[Deploy local|Managing-Interactions#deploy]
 }
 ```
 
-The file appears in the Deploy list with only the new guild, which is deployed. The existing guilds are not touched.
+Only the new guild is deployed, the existing guilds are not touched.
 
 ### Removing a guild from a guild interaction
 
-1. `Delete remote` > `n` (specific) > choose the guild > select the interaction. The guild is set back to `null` in the file.
+1. Guild menu of that guild > `Delete from this guild` > select the interaction. The guild is set back to `null` in the file.
 2. Remove the guild key from `id`, otherwise the next Deploy creates the interaction again in that guild.
 
 ### Changing the scope
 
 An update cannot move an interaction from global to guild or the opposite: global and guild interactions are different objects on Discord, with different IDs. To change the scope:
 
-1. Delete the interaction on Discord with `Delete remote` (for a guild interaction, in every guild). Its ID is removed from the file.
+1. Delete the interaction on Discord: `Delete` in the Global menu, or `Delete from this guild` in the Guild menu of **every** guild where it is deployed. Its IDs are removed from the file.
 2. Edit the file:
    - to global: `"command_scope": "global"` and remove `id`,
    - to guild: `"command_scope": "guild"` and `"id": { "<guildId>": null }`.
-3. Deploy it with `Deploy local`.
+3. Deploy it with `Deploy local` in the Global menu, or `Deploy local to this guild` in the Guild menu of each guild.
 
 ## Permissions
 

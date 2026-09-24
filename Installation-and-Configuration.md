@@ -95,13 +95,15 @@ With the default configuration:
 handlers/
 ├── commands/                  slash commands (type 1)
 ├── context_menu/              context menus (types 2 and 3)
-├── generated_commands/        global slash commands saved from Discord
-└── generated_context_menu/    global context menus saved from Discord
+├── generated_commands/        slash commands saved from Discord
+│   └── <guildId>/             guild slash commands saved from that guild
+└── generated_context_menu/    context menus saved from Discord
+    └── <guildId>/
 ```
 
 - With `DISCORD_BOT_DEV=true`, every folder gets a `_dev` suffix: `commands_dev/`, `context_menu_dev/`, `generated_commands_dev/`, `generated_context_menu_dev/`.
 - Folders are created when a file is first written in them.
 - Files whose name starts with `example` (any case) are ignored when listing, deploying and updating.
-- The `generated_*` folders are only written by the "Save global ... into local file" action. The CLI never reads them. See [[Managing Interactions|Managing-Interactions#save-global-interactions-into-local-files]].
+- The `generated_*` folders are only written by the "Save ... into local files" actions. The CLI never reads them. See [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]].
 
 Next: [[CLI Navigation|CLI-Navigation]]
