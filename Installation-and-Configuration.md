@@ -2,8 +2,14 @@
 
 ## Requirements
 
-- **Node.js 18 or newer** (required by `@discordjs/rest`).
+- **Node.js 18.17 or newer** (required by `undici`, which `@discordjs/rest` uses to send the requests).
 - A Discord bot token. The bot does not need to be online: the CLI only calls the Discord REST API.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+The package declared Node 18, but needs 18.17 like `undici`.
+</details>
 
 ## Install
 
