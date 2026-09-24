@@ -210,7 +210,7 @@ See [[Scopes and Permissions|Scopes-and-Permissions]].
 ## Saving the file
 
 1. The final JSON is printed.
-2. `Filename :` the name without extension (`.json` is removed if you type it). `/`, `\`, `.` and `..` are refused.
+2. `Filename :` the name without extension (`.json` is removed if you type it). `/`, `\`, `.` and `..` are refused, and a name starting with `example` is asked again (`Files whose name starts with "example" are ignored, choose another name`), since such a file would never be read.
 3. If the file exists: `"<name>" already exists. Overwrite? (y/n)`. Answer `n` to type another name.
 4. `Save this file? (y/n)`: `n` cancels, nothing is written.
 5. `File saved: ./handlers/commands/<name>.json`, or `The file could not be saved` if the write failed.
@@ -218,10 +218,11 @@ See [[Scopes and Permissions|Scopes-and-Permissions]].
 Slash commands go to `commands/`, context menus to `context_menu/` (with `_dev` in [[dev mode|Dev-Mode]]).
 
 <details>
-<summary>2.0.7 and older</summary>
+<summary>2.2.0 and older</summary>
 
-- `File saved` was printed even when the write failed, and saving a new file logged `[ERROR] Failed to read JSON file`.
-- A file name could contain path separators.
+- 2.2.0 and older: a name starting with `example` was accepted, and the generated file was then silently ignored.
+- 2.0.7 and older: `File saved` was printed even when the write failed, and saving a new file logged `[ERROR] Failed to read JSON file`.
+- 2.0.7 and older: a file name could contain path separators.
 - 1.0.22 and older: the context menu generator did not ask for a file name, and the name was not asked again when refusing to overwrite (changed in 1.0.23).
 </details>
 
