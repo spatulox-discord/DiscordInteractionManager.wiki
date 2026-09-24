@@ -13,11 +13,11 @@ Connected as "My Bot"
 3. Help
 4. Exit
 ════════════════════════════════════════
-Choose an option:
+Choose an option (or "exit" to quit):
 ```
 
 - Type the **number** of an option (menus start at `1`).
-- Type `exit` to leave the current menu (same as `Back`). In the main menu, it closes the CLI.
+- Type `exit` in any menu to quit the CLI. Use `Back` to go to the previous menu.
 - An unknown choice prints `Invalid choice`.
 - After an action, `Press Enter to continue...` waits before the menu is shown again.
 - If an action fails, the error is printed (`❌ ...`) and the CLI keeps running.
@@ -27,6 +27,12 @@ Choose an option:
 
 - A failing action stopped the whole CLI.
 - Menus opened each other recursively instead of looping, and an invalid choice was not reported.
+</details>
+
+<details>
+<summary>2.2.0 and older</summary>
+
+`exit` only left the current menu (same as `Back`): quitting from a Guild menu took several `exit`. The prompt was `Choose an option:`.
 </details>
 
 ## Menu tree
