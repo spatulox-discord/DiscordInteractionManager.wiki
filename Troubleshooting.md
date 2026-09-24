@@ -25,8 +25,11 @@ The file is not valid JSON (trailing comma, comment, missing quote...).
 **`Invalid interaction file <path>: ...`**
 The file is valid JSON but not a valid interaction, the message says which field is wrong. See [[Interaction Files|Interaction-Files#validation]].
 
+**`Invalid interaction file <path>: Unknown permission in 'default_member_permissions_string': "<name>"`**
+A name in `default_member_permissions_string` is not a Discord permission. Fix the spelling (names are case sensitive), the file is skipped until then. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]].
+
 **`Unknow permission in default_member_permissions: <name>`**
-A name in `default_member_permissions_string` is not a Discord permission. It is ignored. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]].
+You are running 2.2.0 or older: the name is ignored, and if no name is known the interaction is restricted to administrators. Fix the spelling.
 
 ## Selection
 

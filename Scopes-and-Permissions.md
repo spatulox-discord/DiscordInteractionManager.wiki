@@ -66,8 +66,14 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 | absent | absent or `null` | `null` (everyone) |
 
 - The names list wins over the bitfield. When the list is used, the file's `default_member_permissions` is updated to the value sent.
-- An unknown name prints `Unknow permission in default_member_permissions: <name>` and is ignored. **If no name is known, the bitfield is `0`, which means administrators only.** Check the spelling (names are case sensitive).
+- An unknown name makes the file invalid: it is reported with `Unknown permission in 'default_member_permissions_string': "<name>"` and skipped until you fix the spelling (names are case sensitive).
 - The listings show the resolved permissions, or `Administrators only` for `0`.
+
+<details>
+<summary>2.2.0 and older</summary>
+
+An unknown name printed `Unknow permission in default_member_permissions: <name>` and was ignored. **If no name was known, the bitfield was `0`, which means administrators only**: a typo could hide the interaction from everybody but the administrators.
+</details>
 
 ### Server permission overrides
 
