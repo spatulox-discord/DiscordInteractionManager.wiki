@@ -41,6 +41,8 @@ An update cannot move an interaction from global to guild or the opposite: globa
    - to guild: `"command_scope": "guild"` and `"id": { "<guildId>": null }`.
 3. Deploy it with `Deploy local` in the Global menu, or `Deploy local to this guild` in the Guild menu of each guild.
 
+> **Warning:** the interaction gets a new ID, so the permission settings made by server admins on the old one are lost. See [Server permission overrides](#server-permission-overrides).
+
 ## Permissions
 
 `default_member_permissions` tells Discord which permissions a member needs to **see and use** the interaction. Server admins can still change it in the server settings (Integrations).
@@ -66,6 +68,23 @@ The names are the keys of `PermissionFlagsBits` from `discord-api-types` (the sa
 - The names list wins over the bitfield. When the list is used, the file's `default_member_permissions` is updated to the value sent.
 - An unknown name prints `Unknow permission in default_member_permissions: <name>` and is ignored. **If no name is known, the bitfield is `0`, which means administrators only.** Check the spelling (names are case sensitive).
 - The listings show the resolved permissions, or `Administrators only` for `0`.
+
+### Server permission overrides
+
+`default_member_permissions` is only the **default**. In each server, admins can override it in **Server Settings > Integrations > your bot**: allow or deny the interaction for some roles, members or channels.
+
+Discord stores these overrides **per interaction ID**, not per name. When an interaction is deleted and created again, it gets a new ID, even with the same name: for Discord it is a new interaction, and the overrides set by the admins no longer apply to it. Every server is back to `default_member_permissions`, and the admins have to configure it again.
+
+This happens when you:
+- delete an interaction and deploy it again,
+- [change its scope](#changing-the-scope) (a global interaction and a guild interaction are two different interactions, even with the same name),
+- move it to another bot or application.
+
+It does not happen when you:
+- **update** the interaction (`Update`): the ID stays the same, even if you rename it or change its options,
+- deploy a file whose name is still used by an existing interaction of the same type and scope: Discord updates that interaction and keeps its ID.
+
+To change an interaction without losing the overrides, use `Update`, never delete and deploy again.
 
 ### Administrators only
 

@@ -183,7 +183,7 @@ There was no details view: only the table was printed, and options, contexts, in
 
 If `default_member_permissions_string` is set, the file's `default_member_permissions` is updated to match what was sent.
 
-> Discord treats a creation with the **name of an existing interaction** (same type, same scope) as an update of that interaction. Deploying a file whose name is already used on Discord therefore overwrites the existing interaction and links the file to it.
+> Discord treats a creation with the **name of an existing interaction** (same type, same scope) as an update of that interaction. Deploying a file whose name is already used on Discord therefore overwrites the existing interaction and links the file to it. Its ID, and the admins' permission overrides, are kept.
 
 <details>
 <summary>2.0.7 and older</summary>
@@ -229,6 +229,8 @@ The interaction is found by its **ID**, so you can rename it by changing `name` 
 Only successful deletions are cleaned from the files. The list comes from Discord, so you can also delete interactions that have no local file.
 
 After deleting a guild interaction, its guild stays in the file with `null`: the next Deploy in that guild creates it again. Remove the guild key from `id` if you do not want it there anymore.
+
+> **Warning:** an interaction deployed again after a delete gets a new ID. The permission overrides that server admins set on the old one (Server Settings > Integrations) do not carry over. To change an interaction, use Update instead. See [[Scopes and Permissions|Scopes-and-Permissions#server-permission-overrides]].
 
 <details>
 <summary>2.0.7 and older</summary>

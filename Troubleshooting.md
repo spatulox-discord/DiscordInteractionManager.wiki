@@ -59,6 +59,9 @@ The file changed during the update. Discord was updated, check the file and run 
 **An interaction I removed from a file is still on Discord**
 Removing a file does not delete anything. Use `Delete` in the Global menu, or `Delete from this guild` in the Guild menu.
 
+**The permission settings of a server were reset**
+Server admins set their overrides (Server Settings > Integrations) on an interaction ID. If the interaction was deleted and deployed again, or its scope changed, it has a new ID and the overrides are gone. Use Update to change an interaction. See [[Scopes and Permissions|Scopes-and-Permissions#server-permission-overrides]].
+
 **My deployed interaction does not appear in Discord**
 The Discord client can keep an old list of interactions: reload it (Ctrl+R). Then check `contexts`, `integration_types` and the permissions: a member without the required permissions does not see the interaction.
 
