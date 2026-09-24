@@ -103,7 +103,7 @@ Deploy, update and delete first print a table of the interactions you can act on
 │ 0       │ 'ping' │ 'Slash' │ 'Check the latency' │ ''           │ '1283746501928374650' │ 'Global' │
 │ 1       │ 'ban'  │ 'Slash' │ 'Ban a member'      │ 'BanMembers' │ '1283746501928374777' │ 'Global' │
 └─────────┴────────┴─────────┴─────────────────────┴──────────────┴───────────────────────┴──────────┘
-Enter numbers (separated by a comma, or "all" or "exit"):
+Enter numbers (separated by a comma), "all", or Enter to cancel:
 ```
 
 | Input | Result |
@@ -111,10 +111,10 @@ Enter numbers (separated by a comma, or "all" or "exit"):
 | `0` | the interaction at index 0 |
 | `0,2, 5` | several interactions, spaces are allowed |
 | `all` | every interaction of the table |
-| `exit` | cancel |
+| nothing (Enter), or `exit` | cancel |
 
 - A number given twice is selected once.
-- If **any** part is not a whole number (`1abc`, `1.5`, `-1`) or is out of range, the whole selection is rejected with `Invalid number` and nothing is done.
+- If **any** part is not a whole number (`1abc`, `1.5`, `-1`) or is out of range, the whole selection is rejected with `Invalid number` and the question is asked again.
 
 Table columns:
 - **Permissions**: permission names needed to see the interaction, empty for everyone, `Administrators only` when the bitfield is `0`.
@@ -127,9 +127,15 @@ Table columns:
 Out of range numbers were silently dropped, and partially numeric input such as `1abc` or `1.5` was accepted.
 </details>
 
+<details>
+<summary>2.2.0 and older</summary>
+
+An invalid selection printed `Invalid number` and cancelled the action, and an empty answer was an invalid selection. Only `exit` cancelled.
+</details>
+
 ## Seeing the details of an interaction
 
-After every List action (Global, Guild and All guilds menus), `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted, an invalid number asks again, and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
+After every List action (Global, Guild and All guilds menus), `Numbers to see the details (separated by a comma, or Enter to go back)` lets you print everything about the interactions of the table (scope and IDs, permissions, contexts, integration types, NSFW, localizations, file, options tree). Same number syntax as above, except that `all` is not accepted and **Enter** goes back to the menu. See [[Managing Interactions|Managing-Interactions#interaction-details]].
 
 ## Selecting a guild
 

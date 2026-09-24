@@ -37,7 +37,7 @@ You are running 2.2.0 or older: the name is ignored, and if no name is known the
 ## Selection
 
 **`Invalid number`**
-The selection contains something that is not an index of the table, or an index out of range. Nothing was done. See [[CLI Navigation|CLI-Navigation#selecting-interactions]].
+The selection contains something that is not an index of the table, or an index out of range. Nothing was done, type the numbers again or press Enter to cancel. See [[CLI Navigation|CLI-Navigation#selecting-interactions]].
 
 **`No commands(s) found` / `No context_menu(s) found`**
 Nothing to act on: for Deploy, every file of the scope is already deployed (or no guild file targets the chosen guild); for Update, no file of the scope has an ID; for Delete, nothing is registered on Discord in that scope.
