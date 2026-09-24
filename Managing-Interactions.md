@@ -264,7 +264,7 @@ Edit the file first, then run the update. The interactions deployed on Discord a
 What is sent (`PATCH`, globally or in the chosen guild):
 - only the [[fields known by Discord|Interaction-Files#fields-sent-to-discord]],
 - the permissions computed from the file ([[rules|Scopes-and-Permissions#permissions]]), `null` meaning everyone,
-- a reset value for the fields **removed from the file**, because Discord's PATCH only changes the fields it receives: `name_localizations: null`, `nsfw: false`, `contexts: null`, and for slash commands `description_localizations: null`, `options: []`.
+- a reset value for the fields **removed from the file**, because Discord's PATCH only changes the fields it receives: `name_localizations: null`, `nsfw: false`, `contexts: null`, for slash commands `description_localizations: null`, `options: []`, and for global interactions `integration_types` set to the installation types of the application (the ones enabled in the Installation tab of the Developer Portal, which Discord also uses for a new interaction).
 
 After a successful update, the file is rewritten with what was sent. Its IDs are kept, including the IDs of the other guilds for a guild file. Your own extra fields stay in the file.
 
@@ -281,6 +281,12 @@ If the interaction was [already deleted on Discord](#interactions-already-delete
 - Administrators only commands became public, see [[Scopes and Permissions|Scopes-and-Permissions#administrators-only]].
 - 1.1.0 limited the update to deployed interactions (told apart by their ID). Before, update and delete could pick the interactions from the local files or from Discord (since 1.0.3).
 - 1.0.17 and older: guild commands were updated with the global route (fixed in 1.0.18).
+</details>
+
+<details>
+<summary>2.3.1 and older</summary>
+
+`integration_types` removed from a file stayed on Discord after an update.
 </details>
 
 ## Delete
