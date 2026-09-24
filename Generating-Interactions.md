@@ -15,7 +15,7 @@ Every prompt is validated: an empty or invalid answer prints a warning and the q
 ### 1/7 Base
 - **Name**: 1 to 32 characters, lowercase. Letters of any alphabet, digits, `-`, `_` and `'` (for example `ping`, `liber-thé`). This is Discord's name rule.
 - **Description**: 1 to 100 characters.
-- **NSFW ? (y/n)**: adds `"nsfw": true`.
+- **NSFW? (y/n)**: adds `"nsfw": true`.
 
 ### 2/7 Command Permissions
 See [Permissions step](#permissions-step).
@@ -24,7 +24,7 @@ See [Permissions step](#permissions-step).
 See [Contexts and integration types](#contexts-and-integration-types).
 
 ### 5/7 Options/Subcommands
-`Add options/subcommands ? (y/n)`. See [Options](#options).
+`Add options/subcommands? (y/n)`. See [Options](#options).
 
 ### 6/7 Guild Specific
 See [Guild specific step](#guild-specific-step).
@@ -37,7 +37,7 @@ See [Saving the file](#saving-the-file).
 ### 1/6 Menu Type
 - **Type**: `2` user context menu (right click on a user), `3` message context menu (right click on a message).
 - **Name**: 1 to 32 characters, spaces and upper case allowed. Leading and trailing spaces are removed.
-- **NSFW ? (y/n)**
+- **NSFW? (y/n)**
 
 ### 2/6 Command Permissions, 3/6 Context, 4/6 Integration Type, 5/6 Guild Specific, 6/6 Save
 Same as the slash command generator, see the sections below. A context menu has no description and no options.
@@ -101,7 +101,7 @@ See Discord's [contexts](https://docs.discord.com/developers/interactions/applic
 
 ## Options
 
-After `Add options/subcommands ? (y/n)`, each option is built with:
+After `Add options/subcommands? (y/n)`, each option is built with:
 
 1. **Type**, among the types allowed at this level (see below):
 
@@ -121,9 +121,9 @@ After `Add options/subcommands ? (y/n)`, each option is built with:
 
 2. **Option name**: same rule as the command name, and unique among its siblings.
 3. **Description**: 1 to 100 characters.
-4. **Required ? (y/n)**: not asked for subcommands and groups.
+4. **Required? (y/n)**: not asked for subcommands and groups.
 5. The extra questions of the type.
-6. `Other option ? (y/n)`.
+6. `Another option? (y/n)`.
 
 ### Discord's option rules, enforced by the generator
 
@@ -134,17 +134,17 @@ After `Add options/subcommands ? (y/n)`, each option is built with:
 - Required options are moved before the optional ones when saving.
 
 ### STRING
-- `Autocomplete ?`: if yes, choices are not asked (Discord does not allow both).
+- `Autocomplete? (y/n)`: if yes, choices are not asked (Discord does not allow both).
 - `Min length (0-6000)` and `Max Length (...-6000)`: whole numbers, optional (leave empty). The maximum is at least the minimum, and at least 1.
 - Choices (if no autocomplete): value of 1 to 100 characters.
 
 ### INTEGER and NUMBER
-- `Autocomplete ?`: if yes, choices are not asked.
+- `Autocomplete? (y/n)`: if yes, choices are not asked.
 - `Min value` and `Max value`: optional. Whole numbers for `INTEGER`. The maximum is never below the minimum.
 - Choices (if no autocomplete): value must be a whole number (`INTEGER`) or a number (`NUMBER`), saved as a JSON number.
 
 ### Choices
-`Add Choices (25 max) ?`, then for each choice a **name** (up to 100 characters) and a **value**, and `Another choice ?`. The loop stops at 25 choices (`Maximum of 25 choices reached`).
+`Add choices (25 max)? (y/n)`, then for each choice a **name** (up to 100 characters) and a **value**, and `Another choice? (y/n)`. The loop stops at 25 choices (`Maximum of 25 choices reached`).
 
 ### CHANNEL
 Channel types, separated by commas, or empty (or `all`) for every type. The values are Discord's [channel types](https://docs.discord.com/developers/resources/channel#channel-object-channel-types):
@@ -184,7 +184,7 @@ Channel types, separated by commas, or empty (or `all`) for every type. The valu
 
 ## Guild specific step
 
-`Guild Specific ? (y/n)`:
+`Guild specific? (y/n)`:
 - **n**: the interaction is global (`"command_scope": "global"`, no `id`).
 - **y**: the interaction is a guild interaction (`"command_scope": "guild"`). The guilds of the bot are listed (same table as in [[CLI Navigation|CLI-Navigation#selecting-a-guild]]), then:
 

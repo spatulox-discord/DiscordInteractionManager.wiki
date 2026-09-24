@@ -172,12 +172,18 @@ Guilds are fetched 200 at a time until all of them are loaded, so bots in many g
 
 ## Yes / no prompts
 
-`y`, `yes`, `n`, `no`, in any case. Anything else is asked again.
+Every yes / no question ends with `(y/n)`. Answer `y`, `yes`, `n` or `no`, in any case. Anything else is asked again.
 
 <details>
 <summary>2.0.7 and older</summary>
 
 `Y` and `YES` in upper case were accepted but read as "no".
+</details>
+
+<details>
+<summary>2.2.0 and older</summary>
+
+Some questions had no `(y/n)` hint (`Autocomplete ?`, `Add Choices (25 max) ?`, `Another choice ?`), and `Other option ?` is now `Another option?`.
 </details>
 
 Next: [[Interaction Files|Interaction-Files]]
