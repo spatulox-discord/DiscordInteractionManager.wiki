@@ -3,6 +3,7 @@
 **Getting started**
 - [[Installation and Configuration|Installation-and-Configuration]]
 - [[CLI Navigation|CLI-Navigation]]
+- [[Web UI|Web-UI]]
 
 **Interactions**
 - [[Interaction Files|Interaction-Files]]

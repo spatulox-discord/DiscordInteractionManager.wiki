@@ -1,0 +1,121 @@
+# Web UI
+
+Since 2.4.0, the interactions can also be managed from a local web page instead of the menus of the terminal. It does the same things as [[Managing Interactions|Managing-Interactions]], with the same rules and the same files, and adds a visual builder to create and edit interaction files.
+
+## Start it
+
+```bash
+npx dim web
+```
+
+```
+💠 Discord Interaction Manager, connected as "My Bot"
+🌐 Web UI: http://127.0.0.1:3789/#token=2Kx...
+Only this URL gives access to the UI. Press Ctrl+C to stop
+```
+
+The page opens in your default browser. It stops with Ctrl+C.
+
+| Option | Description |
+|---|---|
+| `--port <port>` | Port of the page, `3789` by default. When the port is already used, a free one is chosen. `0` always chooses a free one. Any other value than a number from `0` to `65535` stops with `--port expects a port number (0-65535)`. |
+| `--no-open` | Only print the URL, without opening the browser. |
+
+The startup is the same as the CLI (see [[Installation and Configuration|Installation-and-Configuration#run]]): the token is read, then checked with Discord.
+
+From the CLI, `Open Web UI` in the main menu starts the same page and prints its URL (`It stops when you exit the CLI`). The menus stay usable meanwhile, and choosing `Open Web UI` again opens the same page.
+
+## Access
+
+- The page is only served on `127.0.0.1`: other computers of your network cannot open it.
+- The URL holds a **session token**, created at each start. Only a page opened with this URL can use the interactions of the bot, so other websites open in your browser cannot. The token is removed from the address bar and kept by the tab, so reloading the page works.
+- After a restart, the old tabs no longer work: open the new URL printed in the terminal.
+
+## The page
+
+- **Sidebar**: `Slash commands` and `Context menus`, the same split as the Command Manager and the ContextMenu Manager. It also shows the bot name, with a `DEV` badge in [[dev mode|Dev-Mode]].
+- **Scope**: `Global`, `Guild` (with a guild picker) or `All guilds`, as the [scope menus of the CLI](Managing-Interactions). `Refresh` lists everything again.
+- The folder of the files is shown under the title (`handlers/commands`, or `commands_dev` in dev mode).
+- **Three lists**: the local files **To deploy**, the local files **To update**, and the interactions **On Discord**.
+- **Log**: the messages of every action, the same ones as in the terminal (`info`, `warn`, `error`), with their time. `Clear` empties it.
+
+Click the name of an interaction to see its [[details|Managing-Interactions#interaction-details]] in a panel on the right. Escape or `✕` closes it.
+
+### To deploy
+
+| Scope | Files listed |
+|---|---|
+| Global | global files not deployed yet |
+| Guild | guild files not deployed in this guild yet, and the guild files that do not target it |
+| All guilds | guild files still pending in some of their guilds, and the guild files with no guild yet |
+
+The **Status** column tells what Deploy does:
+
+| Status | Meaning |
+|---|---|
+| `Not deployed` | A global file without ID. |
+| `Pending` | A guild file that targets this guild (`null` in its `id`). |
+| `Adds this guild` | A guild file that does not target this guild: Deploy creates it in this guild and adds the guild to the file, as [[Add a guild ... to this guild|Managing-Interactions#adding-a-guild-interaction-to-another-guild]]. |
+| `Pending in 2 guilds` | All guilds: the guilds still `null` in the file, named in the tooltip. |
+| `No guild` | All guilds: a guild file with `"id": {}`. It cannot be deployed from All guilds, deploy it from the Guild scope of a guild, or choose its guilds with Edit. |
+
+### To update
+
+The files deployed in the scope: Update sends the edits of the file to Discord. In All guilds, `Deployed in 1/2 guilds` tells in how many of its guilds the file is deployed, each guild and its ID being in the tooltip. A file deployed in some of its guilds is in both lists of All guilds.
+
+### On Discord
+
+The interactions registered on Discord in the scope, with their ID. In the Guild scope, `Include global` also lists the global interactions, available in the guild too: they are marked `Global` and cannot be deleted from there. In All guilds, each interaction is one line with its number of guilds and its [local file](Managing-Interactions#list-per-guild).
+
+## Actions
+
+Check the interactions in a list, then click the action of the list. Deploy, Update and the deletions ask for a confirmation that names the interactions, Save into files asks too, and the buttons stay disabled until the action ends.
+
+| Button | List | Same as in the CLI |
+|---|---|---|
+| `Deploy` | To deploy | [Deploy local](Managing-Interactions#deploy), `Add a guild ... to this guild` for the files marked `Adds this guild`. In All guilds, each file is deployed to the guilds still pending in it. |
+| `Delete file` | To deploy | Deletes the selected **local files** (nothing on Discord). Only files deployed nowhere can be deleted, and in the Guild scope, not the ones marked `Adds this guild`. |
+| `New slash command` / `New context menu` | To deploy | Opens the [builder](#builder) on a new file, as the [[generators|Generating-Interactions]]. |
+| `Edit` | To deploy, To update | Opens the file in the [builder](#builder). |
+| `Update` (`Update in all their guilds` in All guilds) | To update | [Update](Managing-Interactions#update). |
+| `Delete` (`Delete from all guilds` in All guilds) | On Discord | [Delete](Managing-Interactions#delete), also for interactions without local file. It cannot be undone. |
+| `Save into files` | On Discord (Global, Guild) | [Save deployed interactions into local files](Managing-Interactions#save-deployed-interactions-into-local-files). It asks first, since the files with the same name are replaced. |
+| `Count per guild` | On Discord (All guilds) | Count ... per guild: global, guild specific and total interactions of each guild. |
+
+## Builder
+
+`New ...` and `Edit` open the builder over the page. It writes the same [[interaction files|Interaction-Files]] as the generators and keeps the fields it does not show (localizations, your own fields...).
+
+| Section | Content |
+|---|---|
+| File | The file name, for a new file (same rules as the [generators](Generating-Interactions#saving-the-file)). It cannot be renamed afterwards. |
+| Interaction | User or Message (context menus), name, description (slash commands), NSFW. The counters show the length of the texts. |
+| Permissions | `Everyone`, `Administrators only` (bitfield `"0"`), or `Members with permissions` and the permissions to check (with a filter). A file with only a bitfield shows it as a fourth choice and keeps it. See [[Scopes and Permissions|Scopes-and-Permissions#permissions]]. |
+| Availability | Contexts and integration types, none checked for Discord's default. |
+| Scope | `Global` or `Guild specific`, then the guilds of the bot to target, searchable by name or ID. Checked guilds stay pending until you deploy them from the Guild scope of the list. |
+| Options | Slash commands only. `+ Add option` adds a `STRING` option (or a subcommand where only subcommands are allowed), with its type, name, description, Required, and the fields of its type: autocomplete, min / max length or value, choices, channel types. Subcommands and groups hold their own options. The same [option rules](Generating-Interactions#discords-option-rules-enforced-by-the-generator) as the generator apply. |
+
+- The **Preview** shows the JSON that will be saved. Required options always come first, as Discord wants: checking Required moves the option, and the arrows cannot move a required option below an optional one.
+- A moment after each change, the interaction is checked with the rules used when saving, and the errors are listed above the preview with the path of their field (for example `options[0].choices[1].value: integer`).
+- While there are unsaved changes, a bar at the bottom offers `Reset` and `Save Changes` (or **Ctrl+S**). The window cannot be closed until the changes are saved or reset: the bar flashes red instead.
+- Saving a new file over an existing one asks `<name>.json already exists. Overwrite it?`.
+
+A save only changes the file. Deploy or update it from the list to apply it on Discord.
+
+### What a save keeps
+
+The builder cannot change where an interaction is deployed, only which guilds are still pending:
+- The IDs of the file are kept. A new file never gets IDs, even when copied from another one.
+- The scope and the type of a deployed interaction cannot change: `The scope of a deployed interaction cannot change: delete it from Discord first, then deploy it again`. See [[Changing the scope|Scopes-and-Permissions#changing-the-scope]].
+- A guild the interaction is deployed in cannot be unchecked (`(deployed)` next to its name). Delete it from that guild first.
+- `default_member_permissions` follows the checked permissions, as in the generators.
+
+`Delete file` refuses a deployed file (`<file> is deployed: delete the interaction from Discord first, or its IDs would be lost`).
+
+## Good to know
+
+- The web UI and the CLI read and write the same files. When the web UI is opened from the CLI (`Open Web UI`), their deploys, updates, deletes and saves wait for each other. Two separate `dim` commands (for example `dim web` in one terminal and `dim` in another) do not: avoid acting on the same interactions from both at the same time.
+- Every refresh of All guilds fetches the interactions of each guild, one request per guild, as the [All guilds menu](Managing-Interactions#all-guilds-menu).
+- The guilds of the bot are read when the page loads: reload the page to see a guild the bot just joined.
+
+Next: [[Interaction Files|Interaction-Files]]

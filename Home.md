@@ -22,14 +22,15 @@ Not supported:
 
 1. [[Installation and Configuration|Installation-and-Configuration]]: install, run, environment variables, folder layout
 2. [[CLI Navigation|CLI-Navigation]]: menus, how to select interactions and guilds
-3. [[Interaction Files|Interaction-Files]]: the JSON format of the local files
-4. [[Generating Interactions|Generating-Interactions]]: the slash command and context menu generators
-5. [[Managing Interactions|Managing-Interactions]]: list, deploy, update, delete
-6. [[Scopes and Permissions|Scopes-and-Permissions]]: global vs guild interactions, permissions
-7. [[Dev Mode|Dev-Mode]]: keep a dev bot and a prod bot apart
-8. [[Troubleshooting]]: error messages and what to do
-9. [[Contributing]]: work on the code of the CLI
-10. [[Changelog]]
+3. [[Web UI|Web-UI]]: the same actions from a local web page, and a visual builder for the files
+4. [[Interaction Files|Interaction-Files]]: the JSON format of the local files
+5. [[Generating Interactions|Generating-Interactions]]: the slash command and context menu generators
+6. [[Managing Interactions|Managing-Interactions]]: list, deploy, update, delete
+7. [[Scopes and Permissions|Scopes-and-Permissions]]: global vs guild interactions, permissions
+8. [[Dev Mode|Dev-Mode]]: keep a dev bot and a prod bot apart
+9. [[Troubleshooting]]: error messages and what to do
+10. [[Contributing]]: work on the code of the CLI
+11. [[Changelog]]
 
 ## Quick start
 

@@ -192,4 +192,4 @@ Every yes / no question ends with `(y/n)`. Answer `y`, `yes`, `n` or `no`, in an
 `Y` and `YES` in upper case were accepted but read as "no".
 </details>
 
-Next: [[Interaction Files|Interaction-Files]]
+Next: [[Web UI|Web-UI]]
