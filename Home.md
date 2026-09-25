@@ -1,10 +1,10 @@
 # Discord Interaction Manager
 
-**Discord Interaction Manager** (`dim`) is an interactive terminal tool to generate, deploy, list, update and delete the interactions of a Discord bot: slash commands and context menus, globally or for specific guilds.
+**Discord Interaction Manager** (`dim`) is an interactive terminal tool, with a local web UI, to generate, deploy, list, update and delete the interactions of a Discord bot: slash commands and context menus, globally or for specific guilds.
 
 Your interactions live as JSON files in your project. The CLI keeps them in sync with Discord and writes the Discord IDs back into the files, so you always know what is deployed, where, and with which permissions.
 
-> This wiki documents version **2.3.2**. When a behavior changed, the previous behavior is described in a collapsible block named after the versions it applies to, such as "2.0.7 and older".
+> This wiki documents version **2.4.0**. When a behavior changed, the previous behavior is described in a collapsible block named after the versions it applies to, such as "2.0.7 and older".
 
 ## Supported interactions
 
@@ -44,6 +44,8 @@ Then:
 1. `Generate Files` to create a slash command or a context menu file.
 2. `Manage Interactions` > `Command Manager` (or `ContextMenu Manager`) > `Global` (or `Guild` and a guild) > `Deploy local` to send it to Discord.
 3. Edit the file, then `Update` in the same menu to apply your changes.
+
+Prefer clicking? `npx dim web` opens the same actions in your browser, with a visual builder for the files: see [[Web UI|Web-UI]].
 
 ## Discord documentation
 

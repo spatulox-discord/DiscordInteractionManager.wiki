@@ -17,4 +17,4 @@
 - [[Contributing]]
 - [[Changelog]]
 
-Documents version 2.3.2
+Documents version 2.4.0

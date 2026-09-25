@@ -2,6 +2,8 @@
 
 `Generate Files` asks questions step by step and writes a ready to deploy [[interaction file|Interaction-Files]]. Nothing is sent to Discord: deploy the file afterwards with [[Deploy local|Managing-Interactions#deploy]].
 
+The [[web UI|Web-UI#builder]] has a visual builder that writes the same files, and can also edit them.
+
 ```
 Generate Files
 ├── 1. Generate Slash Command Template   → Generate Slash Command

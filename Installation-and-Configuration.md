@@ -35,12 +35,18 @@ In the WebStorm terminal, `dim` alone works too:
 dim
 ```
 
+To use the [[web UI|Web-UI]] instead of the menus:
+
+```bash
+npx dim web
+```
+
 Run it from the root of your project: the default interaction folder (`./handlers`) is relative to the current directory.
 
 At startup the CLI:
 1. Reads `DISCORD_BOT_TOKEN`. If it is missing, it prints the error and exits.
 2. Checks the token with Discord and gets the **application ID** and the **bot name**. If the call fails (invalid token, no network), it prints `Cannot connect to Discord, check DISCORD_BOT_TOKEN and your connection (...)` and exits.
-3. Shows the main menu, with `Connected as "<bot name>"`.
+3. Shows the main menu, with `Connected as "<bot name>"`. With `dim web`, it prints the URL of the web UI instead and opens it (unless `--no-open`).
 
 ## Environment variables
 
@@ -102,6 +108,6 @@ handlers/
 - With `DISCORD_BOT_DEV=true`, every folder gets a `_dev` suffix, see [[Dev Mode|Dev-Mode]].
 - Folders are created when a file is first written in them.
 - Files whose name starts with `example` (any case) are never read, see [[Interaction Files|Interaction-Files#ignored-files]].
-- The `generated_*` folders are only written by the "Save ... into local files" actions. The CLI never reads them. See [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]].
+- The `generated_*` folders are only written by the "Save ... into local files" actions (`Save into files` in the web UI). The CLI never reads them. See [[Managing Interactions|Managing-Interactions#save-deployed-interactions-into-local-files]].
 
 Next: [[CLI Navigation|CLI-Navigation]]

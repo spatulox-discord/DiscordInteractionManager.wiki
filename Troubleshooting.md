@@ -50,7 +50,7 @@ The bot is in no guild: the file is saved as a guild interaction with no guild (
 
 ## Deploy, update, delete
 
-**`⚠️ Guild <id>: ...` or `⚠️  Global: ...`**
+**`[ERROR] Guild <id>: ...` or `[ERROR] Global: ...`** (`⚠️ Guild <id>: ...` or `⚠️  Global: ...` with 2.3.2 and older)
 Discord refused the creation. The message comes from Discord (invalid option, name already used, missing access to the guild...). For guild interactions, the failing guild stays `null` and can be deployed again.
 
 **`<name>: No Discord ID, cannot update ...` / `<name>: No Discord ID, cannot delete ...`**
@@ -88,6 +88,35 @@ Server admins set their overrides (Server Settings > Integrations) on an interac
 
 **My deployed interaction does not appear in Discord**
 The Discord client can keep an old list of interactions: reload it (Ctrl+R). Then check `contexts`, `integration_types` and the permissions: a member without the required permissions does not see the interaction.
+
+## Web UI
+
+**`No session token: open the URL printed by "dim web" in the terminal`**
+The page was opened without its URL (from the address bar, a bookmark, a new tab). Open the URL printed in the terminal, it holds the session token. See [[Web UI|Web-UI#access]].
+
+**`Missing or wrong session token, open the URL printed in the terminal`**
+The web UI was started again since the page was opened, with a new token. Open the new URL printed in the terminal.
+
+**`The server does not answer: is "dim web" still running?`**
+`dim web` was stopped (Ctrl+C), or the CLI that opened the page was exited. Start it again and open the new URL.
+
+**`--port expects a port number (0-65535)`**
+The value after `--port` is not a port number, or is missing.
+
+**`Cannot list the guilds of the bot: ...`** (and `Cannot list the guilds: Refresh to try again` in the guild picker)
+Discord did not answer the listing of the guilds. The Global scope still works: click `Refresh` to try again.
+
+**`Cannot be listed: see the log, then Refresh`**
+Listing the local files or the interactions on Discord failed. The reason is in the Log panel, then click `Refresh`.
+
+**`<file> is deployed: delete the interaction from Discord first, or its IDs would be lost`**
+`Delete file` only deletes files deployed nowhere. Delete the interaction from Discord first (`Delete` in the On Discord list).
+
+**`The scope of a deployed interaction cannot change: delete it from Discord first, then deploy it again`** (or `The type of a deployed interaction cannot change ...`)
+The builder cannot turn a deployed interaction into another one. See [[Changing the scope|Scopes-and-Permissions#changing-the-scope]].
+
+**`Deployed in guild <id>: delete it from this guild first`**
+A guild the interaction is deployed in was removed from its guilds. Delete it from that guild (Guild scope of the list) before removing the guild.
 
 ## Still stuck?
 

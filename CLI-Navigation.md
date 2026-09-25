@@ -10,8 +10,9 @@ Connected as "My Bot"
 ════════════════════════════════════════
 1. Manage Interactions
 2. Generate Files
-3. Help
-4. Exit
+3. Open Web UI
+4. Help
+5. Exit
 ════════════════════════════════════════
 Choose an option (or "exit" to quit):
 ```
@@ -79,11 +80,20 @@ Main menu
 │   ├── 1. Generate Slash Command Template
 │   ├── 2. Generate Context Menu Template
 │   └── 3. Back
-├── 3. Help
-└── 4. Exit
+├── 3. Open Web UI                           starts the web UI and opens it in the browser
+├── 4. Help
+└── 5. Exit
 ```
 
-In the ContextMenu Manager, `commands` is replaced by `context_menu` in the labels. Each action is described in [[Managing Interactions|Managing-Interactions]] and [[Generating Interactions|Generating-Interactions]]. `Help` prints a short summary with the folder layout, the features and the links to this wiki and to the issue tracker.
+In the ContextMenu Manager, `commands` is replaced by `context_menu` in the labels. Each action is described in [[Managing Interactions|Managing-Interactions]] and [[Generating Interactions|Generating-Interactions]]. `Help` prints a short summary with the folder layout, the features, how to open the web UI, and the links to this wiki and to the issue tracker.
+
+`Open Web UI` starts the [[web UI|Web-UI]] and prints its URL. The menus stay usable meanwhile, and the page stops when you exit the CLI.
+
+<details>
+<summary>2.3.2 and older</summary>
+
+There was no web UI: the main menu was `1. Manage Interactions`, `2. Generate Files`, `3. Help`, `4. Exit`.
+</details>
 
 <details>
 <summary>2.0.7 and older</summary>

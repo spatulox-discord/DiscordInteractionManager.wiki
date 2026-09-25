@@ -6,6 +6,7 @@ Main steps:
 
 | Version | Highlights |
 |---|---|
+| 2.4.0 | Local [[web UI|Web-UI]] (`dim web`, or "Open Web UI" in the main menu): lists, deploy, update, delete, and a visual builder for the files. The builder and the generators share the same rules. "Save ... into local files" prints one line at the end instead of one per file, and the deploy errors are logged as `[ERROR] Guild <id>: ...`. |
 | 2.3.2 | Ctrl+C quits right away, the IDs of interactions deleted outside the CLI are cleaned, edits made to a file during a deploy or an update are kept, interactions without permission are saved without an empty permission list, `integration_types` reset on update, file names refused by Windows. |
 | 2.3.0 | Confirmation before deleting, warning for duplicated local files, stricter validation of the local files (options, contexts, permission names, folder), `exit` quits from any menu, safe writes of the local files, Node 18.17. |
 | 2.2.0 | Same as 2.1.0, which was never published on npm. |

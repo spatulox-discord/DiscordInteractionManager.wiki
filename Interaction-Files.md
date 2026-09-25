@@ -144,7 +144,7 @@ A file that is not valid JSON is reported with `Failed to read JSON file <path>:
 
 The type must also match the folder: slash commands (`1`) in `commands/`, context menus (`2`, `3`) in `context_menu/`. A file in the wrong folder is skipped and reported with `<path>: a Message Context Menu does not belong in the commands folder` (or `a Slash ... in the context_menu folder`). Move it to the right folder.
 
-The CLI does not check everything Discord checks (option rules, lengths, limits...). Discord reports those errors when you deploy or update.
+The CLI does not check everything Discord checks (option rules, lengths, limits...) when it reads a file. Discord reports those errors when you deploy or update. The [[generators|Generating-Interactions]] and the [[builder of the web UI|Web-UI#builder]] do check them before writing a file.
 
 <details>
 <summary>2.2.0 and older</summary>

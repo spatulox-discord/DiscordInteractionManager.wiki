@@ -4,6 +4,8 @@
 - **Command Manager**: slash commands (type `1`), files in `commands/`
 - **ContextMenu Manager**: user and message context menus (types `2` and `3`), files in `context_menu/`
 
+The same actions are available from a web page, see [[Web UI|Web-UI]].
+
 Each manager only sees its own interaction types, on Discord and in the files. It first asks for a **scope**:
 
 ```
@@ -108,7 +110,7 @@ To publish a guild interaction in a guild it does not target yet, you do not nee
 }
 ```
 
-The other guilds of the file are not touched. If Discord refuses the creation (`⚠️ Guild <id>: ...`), the file is left as it was.
+The other guilds of the file are not touched. If Discord refuses the creation (`[ERROR] Guild <id>: ...`), the file is left as it was.
 
 <details>
 <summary>2.0.7 and older</summary>
@@ -212,8 +214,8 @@ There was no details view: only the table was printed, and options, contexts, in
 1. The files not deployed yet in the scope are listed (global files without `id`, or guild files where the chosen guild is `null`).
 2. Select the interactions (see [[selection|CLI-Navigation#selecting-interactions]]).
 3. For each interaction:
-   - **global**: the interaction is created, its ID is written in `id`.
-   - **guild**: the interaction is created in the chosen guild, its ID is written for that guild in `id`. On failure (`⚠️ Guild <id>: <message>`), the guild stays `null` so you can try again.
+   - **global**: the interaction is created, its ID is written in `id`. On failure (`[ERROR] Global: <message>`), nothing is written.
+   - **guild**: the interaction is created in the chosen guild, its ID is written for that guild in `id`. On failure (`[ERROR] Guild <id>: <message>`), the guild stays `null` so you can try again.
 4. `<n>/<total> deployed` is printed.
 
 After the creation, the file is read again and only its `id` changes (and `default_member_permissions`, updated to match `default_member_permissions_string` when it is set). You can keep editing the file while choosing the interactions: your edits are kept, they are sent at the next Update. If the file was removed, or its scope changed in the meantime, the interaction is still created but its ID is not saved:
@@ -251,6 +253,12 @@ Duplicated local files were not reported.
 <summary>2.3.1 and older</summary>
 
 The file was saved from the copy read when listing, with its new IDs: an edit made to the file while choosing the interactions was lost. Update did the same.
+</details>
+
+<details>
+<summary>2.3.2 and older</summary>
+
+A refused creation was printed as `⚠️ Guild <id>: <message>` or `⚠️  Global: <message>`.
 </details>
 
 ## Update
@@ -357,6 +365,7 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 - The file name is the interaction name. Characters that are not allowed in file names (`/ \ : * ? " < > |`) are replaced by `_`, and a name that is a Windows device name gets `_` before it (`aux` is saved as `_aux.json`).
 - When two interactions have the same name (a user and a message context menu can), the second one gets its type as suffix: `Report_3.json`.
 - An existing file with the same name is overwritten.
+- It ends with `<n>/<total> commands(s) saved into <folder>` (`context_menu(s)` in the ContextMenu Manager).
 - The CLI never reads the `generated_*` folders. To manage these interactions with the CLI (for example interactions created by another tool), move the files into `commands/` or `context_menu/`: they already contain the Discord ID, so update and delete work on them right away.
 
 <details>
@@ -372,6 +381,12 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 
 - Interactions without permission were saved with an empty `default_member_permissions_string`, see [[Scopes and Permissions|Scopes-and-Permissions#how-the-value-sent-to-discord-is-computed]].
 - An interaction named like a Windows device (`aux`, `con`...) could not be saved on Windows.
+</details>
+
+<details>
+<summary>2.3.2 and older</summary>
+
+Each saved file printed `Successfully wrote data to <path>`, and nothing was printed at the end.
 </details>
 
 Next: [[Scopes and Permissions|Scopes-and-Permissions]]
