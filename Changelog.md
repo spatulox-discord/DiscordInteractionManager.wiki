@@ -6,7 +6,7 @@ Main steps:
 
 | Version | Highlights |
 |---|---|
-| Unreleased | [[Web UI|Web-UI#to-update]]: the files of To update are compared with Discord (`Differs from Discord`, `Not on Discord`), and their details show the version on Discord. The interactions listed from Discord keep their localizations, also when saved into files. |
+| Unreleased | [[Web UI|Web-UI]]: a Local files list with the status of every file, and To update only lists the files that differ from Discord (or are no longer on it), with their differences, and their details show the version on Discord. The interactions listed from Discord keep their localizations, also when saved into files. |
 | 2.4.0 | Local [[web UI|Web-UI]] (`dim web`, or "Open Web UI" in the main menu): lists, deploy, update, delete, and a visual builder for the files. The builder and the generators share the same rules. "Save ... into local files" prints one line at the end instead of one per file, and the deploy errors are logged as `[ERROR] Guild <id>: ...`. |
 | 2.3.2 | Ctrl+C quits right away, the IDs of interactions deleted outside the CLI are cleaned, edits made to a file during a deploy or an update are kept, interactions without permission are saved without an empty permission list, `integration_types` reset on update, file names refused by Windows. |
 | 2.3.0 | Confirmation before deleting, warning for duplicated local files, stricter validation of the local files (options, contexts, permission names, folder), `exit` quits from any menu, safe writes of the local files, Node 18.17. |

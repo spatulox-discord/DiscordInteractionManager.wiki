@@ -36,10 +36,28 @@ From the CLI, `Open Web UI` in the main menu starts the same page and prints its
 - **Sidebar**: `Slash commands` and `Context menus`, the same split as the Command Manager and the ContextMenu Manager. It also shows the bot name, with a `DEV` badge in [[dev mode|Dev-Mode]].
 - **Scope**: `Global`, `Guild` (with a guild picker) or `All guilds`, as the [scope menus of the CLI](Managing-Interactions). `Refresh` lists everything again.
 - The folder of the files is shown under the title (`handlers/commands`, or `commands_dev` in dev mode).
-- **Three lists**: the local files **To deploy**, the local files **To update**, and the interactions **On Discord**.
+- **Four lists**: every **Local file** of the scope, the local files **To deploy**, the local files **To update**, and the interactions **On Discord**.
 - **Log**: the messages of every action, the same ones as in the terminal (`info`, `warn`, `error`), with their time. `Clear` empties it.
 
 Click the name of an interaction to see its [[details|Managing-Interactions#interaction-details]] in a panel on the right. Escape or `✕` closes it.
+
+### Local files
+
+Every file of the scope, with its status. It is the only list of the files that are the same as on Discord, since they are neither To deploy nor To update.
+
+| Scope | Files listed |
+|---|---|
+| Global | every global file |
+| Guild | the guild files that target this guild, then the other guild files |
+| All guilds | every guild file |
+
+| Status | Meaning |
+|---|---|
+| `Deployed` | Deployed in the scope. In All guilds, `Deployed in 1/2 guilds` with each guild and its ID in the tooltip. |
+| `Differs from Discord` | Also shown next to `Deployed` when the file is not the same as on Discord ([To update](#to-update)). The tooltip lists the fields that differ. In All guilds, `Differs from Discord in 1/2 guilds`. |
+| `Not on Discord` | Also shown next to `Deployed` when the ID of the file is not found on Discord (see [To update](#to-update)). |
+| `Not deployed`, `Pending`, `Pending in 2 guilds`, `No guild` | Not deployed in the scope yet, as in [To deploy](#to-deploy). |
+| `Not in this guild` | Guild scope: a guild file that does not target this guild. Deploy (in To deploy) adds the guild to it. |
 
 ### To deploy
 
@@ -61,29 +79,30 @@ The **Status** column tells what Deploy does:
 
 ### To update
 
-The files deployed in the scope: Update sends the edits of the file to Discord. In All guilds, `Deployed in 1/2 guilds` tells in how many of its guilds the file is deployed, each guild and its ID being in the tooltip. A file deployed in some of its guilds is in both lists of All guilds.
+The files deployed in the scope that are **not the same as on Discord**: Update sends the edits of the file to Discord. Each file is compared with its interaction in the **On Discord** list, found by its ID, and a file that is the same is not listed (it is still in [Local files](#local-files)). A file deployed in some of its guilds can be in To deploy and To update in All guilds.
 
-Each file is compared with its interaction in the **On Discord** list (found by its ID), and the **Status** column tells when they are not the same:
+The **Differences** column tells why the file is listed:
 
-| Status | Meaning |
+| Differences | Meaning |
 |---|---|
-| `Differs from Discord` | The file is not the same as the interaction on Discord: it was edited since the last update, or the interaction was changed outside of DIM. The tooltip lists the fields that differ (`Description, Options`). Update sends the file. |
-| `Differs from Discord in 1/2 guilds` | All guilds: each guild the file is deployed in is compared, the tooltip names the guilds and their fields. |
-| `Not on Discord` | The ID of the file is not found on Discord: the interaction was deleted outside of DIM (Update then [removes its ID](Managing-Interactions#interactions-already-deleted-on-discord) from the file), or its guild could not be listed (the error is in the log). |
+| `Description, Options` | The fields that differ: the file was edited since the last update, or the interaction was changed outside of DIM. In All guilds, one line per guild that differs (`Guild two: Description`). |
+| `Not found on Discord` | The ID of the file is not found on Discord: the interaction was deleted outside of DIM (Update then [removes its ID](Managing-Interactions#interactions-already-deleted-on-discord) from the file), or its guild could not be listed (the error is in the log). |
+| `Not compared: Discord could not be listed` | The On Discord list failed: every deployed file of the scope is listed, as it cannot be compared. |
 
-Without these badges, the file is the same as on Discord. The compared fields are the ones sent to Discord (see [[Fields sent to Discord|Interaction-Files#fields-sent-to-discord]]): name, description, permissions, contexts, integration types, NSFW, localizations and options. The values Discord fills in are not counted as differences:
+The compared fields are the ones sent to Discord (see [[Fields sent to Discord|Interaction-Files#fields-sent-to-discord]]): name, description, permissions, contexts, integration types, NSFW, localizations and options. The values Discord fills in or changes are not counted as differences:
 - the permissions are compared as a bitfield, so `default_member_permissions_string` and the same `default_member_permissions` are equal;
 - a missing `integration_types` equals the installation types of the application, as Discord sets them;
 - a missing field equals its default: `nsfw: false`, `required: false`, `autocomplete: false`, no localizations, no channel types;
 - the contexts and integration types of guild interactions are not compared, since Discord only uses them for global interactions;
+- Discord removes the emoji variation selectors from the names and descriptions (a choice named `WARNING ⚠️` comes back as `WARNING ⚠`): they are ignored, except in the values of the choices, which Discord keeps as they are;
 - the order of the channel types does not matter, the order of the options and choices does.
 
-Click the name of a file of this list to compare it: the panel shows the details of the **Local file**, then for each interaction on Discord `Same as on Discord`, `Not found on Discord`, or `On Discord: Description differs` followed by its own details (one per guild in All guilds, with the guild name).
+Click the name of a file of this list (or of Local files) to compare it: the panel shows the details of the **Local file**, then for each interaction on Discord `Same as on Discord`, `Not found on Discord`, or `On Discord: Description differs` followed by its own details (one per guild in All guilds, with the guild name).
 
 <details>
 <summary>2.4.0 and older</summary>
 
-The files were not compared with Discord: the list only showed where they were deployed, and the details panel only the local file.
+There was no Local files list. To update listed every file deployed in the scope, with `Deployed` (or `Deployed in 1/2 guilds`) in a Status column, and the files were not compared with Discord: the details panel only showed the local file. `New ...` and `Delete file` were in To deploy.
 </details>
 
 ### On Discord
@@ -97,9 +116,9 @@ Check the interactions in a list, then click the action of the list. Deploy, Upd
 | Button | List | Same as in the CLI |
 |---|---|---|
 | `Deploy` | To deploy | [Deploy local](Managing-Interactions#deploy), `Add a guild ... to this guild` for the files marked `Adds this guild`. In All guilds, each file is deployed to the guilds still pending in it. |
-| `Delete file` | To deploy | Deletes the selected **local files** (nothing on Discord). Only files deployed nowhere can be deleted, and in the Guild scope, not the ones marked `Adds this guild`. |
-| `New slash command` / `New context menu` | To deploy | Opens the [builder](#builder) on a new file, as the [[generators|Generating-Interactions]]. |
-| `Edit` | To deploy, To update | Opens the file in the [builder](#builder). |
+| `Delete file` | Local files | Deletes the selected **local files** (nothing on Discord). Only files deployed nowhere can be selected, and in the Guild scope, not the ones marked `Not in this guild`. |
+| `New slash command` / `New context menu` | Local files | Opens the [builder](#builder) on a new file, as the [[generators|Generating-Interactions]]. |
+| `Edit` | Local files, To deploy, To update | Opens the file in the [builder](#builder). |
 | `Update` (`Update in all their guilds` in All guilds) | To update | [Update](Managing-Interactions#update). |
 | `Delete` (`Delete from all guilds` in All guilds) | On Discord | [Delete](Managing-Interactions#delete), also for interactions without local file. It cannot be undone. |
 | `Save into files` | On Discord (Global, Guild) | [Save deployed interactions into local files](Managing-Interactions#save-deployed-interactions-into-local-files). It asks first, since the files with the same name are replaced. |
@@ -139,7 +158,7 @@ The builder cannot change where an interaction is deployed, only which guilds ar
 
 - The web UI and the CLI read and write the same files. When the web UI is opened from the CLI (`Open Web UI`), their deploys, updates, deletes and saves wait for each other. Two separate `dim` commands (for example `dim web` in one terminal and `dim` in another) do not: avoid acting on the same interactions from both at the same time.
 - Every refresh of All guilds fetches the interactions of each guild, one request per guild, as the [All guilds menu](Managing-Interactions#all-guilds-menu).
-- The comparison of To update uses the On Discord list of the same refresh: it sends no other request. Click `Refresh` after changing an interaction outside of the page.
+- The comparison with Discord (Local files, To update) uses the On Discord list of the same refresh: it sends no other request. Click `Refresh` after changing an interaction outside of the page.
 - The guilds of the bot are read when the page loads: reload the page to see a guild the bot just joined.
 
 Next: [[Interaction Files|Interaction-Files]]
