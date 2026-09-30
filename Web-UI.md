@@ -63,6 +63,29 @@ The **Status** column tells what Deploy does:
 
 The files deployed in the scope: Update sends the edits of the file to Discord. In All guilds, `Deployed in 1/2 guilds` tells in how many of its guilds the file is deployed, each guild and its ID being in the tooltip. A file deployed in some of its guilds is in both lists of All guilds.
 
+Each file is compared with its interaction in the **On Discord** list (found by its ID), and the **Status** column tells when they are not the same:
+
+| Status | Meaning |
+|---|---|
+| `Differs from Discord` | The file is not the same as the interaction on Discord: it was edited since the last update, or the interaction was changed outside of DIM. The tooltip lists the fields that differ (`Description, Options`). Update sends the file. |
+| `Differs from Discord in 1/2 guilds` | All guilds: each guild the file is deployed in is compared, the tooltip names the guilds and their fields. |
+| `Not on Discord` | The ID of the file is not found on Discord: the interaction was deleted outside of DIM (Update then [removes its ID](Managing-Interactions#interactions-already-deleted-on-discord) from the file), or its guild could not be listed (the error is in the log). |
+
+Without these badges, the file is the same as on Discord. The compared fields are the ones sent to Discord (see [[Fields sent to Discord|Interaction-Files#fields-sent-to-discord]]): name, description, permissions, contexts, integration types, NSFW, localizations and options. The values Discord fills in are not counted as differences:
+- the permissions are compared as a bitfield, so `default_member_permissions_string` and the same `default_member_permissions` are equal;
+- a missing `integration_types` equals the installation types of the application, as Discord sets them;
+- a missing field equals its default: `nsfw: false`, `required: false`, `autocomplete: false`, no localizations, no channel types;
+- the contexts and integration types of guild interactions are not compared, since Discord only uses them for global interactions;
+- the order of the channel types does not matter, the order of the options and choices does.
+
+Click the name of a file of this list to compare it: the panel shows the details of the **Local file**, then for each interaction on Discord `Same as on Discord`, `Not found on Discord`, or `On Discord: Description differs` followed by its own details (one per guild in All guilds, with the guild name).
+
+<details>
+<summary>2.4.0 and older</summary>
+
+The files were not compared with Discord: the list only showed where they were deployed, and the details panel only the local file.
+</details>
+
 ### On Discord
 
 The interactions registered on Discord in the scope, with their ID. In the Guild scope, `Include global` also lists the global interactions, available in the guild too: they are marked `Global` and cannot be deleted from there. In All guilds, each interaction is one line with its number of guilds and its [local file](Managing-Interactions#list-per-guild).
@@ -116,6 +139,7 @@ The builder cannot change where an interaction is deployed, only which guilds ar
 
 - The web UI and the CLI read and write the same files. When the web UI is opened from the CLI (`Open Web UI`), their deploys, updates, deletes and saves wait for each other. Two separate `dim` commands (for example `dim web` in one terminal and `dim` in another) do not: avoid acting on the same interactions from both at the same time.
 - Every refresh of All guilds fetches the interactions of each guild, one request per guild, as the [All guilds menu](Managing-Interactions#all-guilds-menu).
+- The comparison of To update uses the On Discord list of the same refresh: it sends no other request. Click `Refresh` after changing an interaction outside of the page.
 - The guilds of the bot are read when the page loads: reload the page to see a guild the bot just joined.
 
 Next: [[Interaction Files|Interaction-Files]]
