@@ -204,6 +204,12 @@ Options:
 Each option shows its type, then `required`, the length limits (`length <min>-<max>`, 0 and 6000 when only one is set), `min` / `max` values, `autocomplete`, the allowed `channels` (for example `Text / Voice`), and its description. Choices are printed under the option as `name = value` (string values in quotes). Subcommands and groups show their own options below them.
 
 <details>
+<summary>2.4.0 and older</summary>
+
+Discord was listed without the localizations: the `Localizations` line was never shown for the interactions listed from Discord.
+</details>
+
+<details>
 <summary>2.0.7 and older</summary>
 
 There was no details view: only the table was printed, and options, contexts, integration types, NSFW and localizations could only be read in the files.
@@ -374,6 +380,12 @@ The Discord fields are the ones returned by Discord, the last two are added by t
 - Only global interactions could be saved.
 - The raw name was used as file name: a `/` in the name broke the path, and a user and a message context menu with the same name overwrote each other.
 - The options, the `nsfw` flag and the localizations of slash commands were not saved.
+</details>
+
+<details>
+<summary>2.4.0 and older</summary>
+
+- The localizations (`name_localizations`, `description_localizations`) were not saved, since Discord was listed without them.
 </details>
 
 <details>
